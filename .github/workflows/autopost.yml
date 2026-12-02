@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'auto = schedule ke hisaab se (cron-job.org ke liye) | check = token test | test-upload = upload test | post-next-now = agli reel abhi post karo'
+        description: 'auto = schedule ke hisaab se (cron-job.org ke liye) | check = token test | test-upload = upload test | post-next-now = agli reel abhi post karo | yt-check = YouTube login test | yt-upload-now = agli YouTube Short abhi'
         type: choice
-        options: [auto, check, test-upload, post-next-now]
+        options: [auto, check, test-upload, post-next-now, yt-check, yt-upload-now]
         default: auto
 
 permissions:
@@ -31,6 +31,9 @@ jobs:
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       IG_USER_TOKEN: ${{ secrets.IG_USER_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -76,3 +79,32 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add autopost/posted.json
           git diff --cached --quiet || (git commit -m "Posted ${{ steps.decide.outputs.folder }}" && git pull --rebase && git push)
+
+      # ---------------- YouTube Shorts (mirrors reels already posted on Instagram) ----------------
+      - name: YouTube login check
+        if: inputs.mode == 'yt-check'
+        run: cd autopost && python yt.py check
+
+      - name: YouTube decide
+        id: yt
+        if: "!cancelled() && (github.event_name == 'schedule' || inputs.mode == 'auto' || inputs.mode == 'yt-upload-now')"
+        run: |
+          if [ "${{ inputs.mode }}" = "yt-upload-now" ]; then
+            python autopost/yt.py decide --force
+          else
+            python autopost/yt.py decide
+          fi
+
+      - name: YouTube upload
+        if: "!cancelled() && steps.yt.outputs.yt_folder != ''"
+        run: |
+          git sparse-checkout add "reels/${{ steps.yt.outputs.yt_folder }}"
+          python autopost/yt.py upload --folder "${{ steps.yt.outputs.yt_folder }}"
+
+      - name: Save YouTube log
+        if: "!cancelled() && steps.yt.outputs.yt_folder != ''"
+        run: |
+          git config user.name "insta-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add autopost/yt_posted.json
+          git diff --cached --quiet || (git commit -m "YouTube ${{ steps.yt.outputs.yt_folder }}" && git pull --rebase && git push)
