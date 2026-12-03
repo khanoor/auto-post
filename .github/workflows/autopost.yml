@@ -99,7 +99,7 @@ jobs:
         if: "!cancelled() && steps.yt.outputs.yt_folder != ''"
         run: |
           git sparse-checkout add "reels/${{ steps.yt.outputs.yt_folder }}"
-          python autopost/yt.py upload --folder "${{ steps.yt.outputs.yt_folder }}"
+          python autopost/yt.py upload --folder "${{ steps.yt.outputs.yt_folder }}" --slot "${{ steps.yt.outputs.yt_slot }}"
 
       - name: Save YouTube log
         if: "!cancelled() && steps.yt.outputs.yt_folder != ''"

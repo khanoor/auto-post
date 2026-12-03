@@ -3,11 +3,11 @@
 
 Mirrors reels to YouTube Shorts: every reel that Instagram has already posted (posted.json),
 plus the Day 1-3 reels that were skipped on Instagram, in that order.
-Paced by config.json -> "youtube": max uploads per day, minimum gap, active hours.
+Paced by YouTube slots (default: same times as Instagram, 3 a day), one Short per slot, oldest first.
 
 Modes:
   decide [--force]   -> is an upload due now? writes `yt_folder` to $GITHUB_OUTPUT
-  upload --folder X  -> uploads one reel as a Short and records it in yt_posted.json
+  upload --folder X [--slot S] -> uploads one reel as a Short and records it in yt_posted.json
   check              -> verifies the login and prints the channel name (uploads nothing)
 
 Secrets (GitHub Actions env): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
@@ -15,9 +15,12 @@ Secrets (GitHub Actions env): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 """
 import argparse, datetime as dt, json, os, re
 
-from post import CFG, HERE, ROOT, TZ, caption_for, load_log, write_output
+from post import CFG, HERE, ROOT, TZ, caption_for, load_log, slots_on, write_output
 
-YT = {'enabled': True, 'max_per_day': 6, 'min_gap_minutes': 120, 'hours': ['08:00', '22:30'],
+YT = {'enabled': True,
+      # same posting times as Instagram (Golu slots + 5 PM funny slot) -> 3 Shorts a day
+      'slots': {'weekday': ['13:00', '17:00', '19:30'], 'weekend': ['10:00', '17:00', '19:00']},
+      'window_minutes': 150, 'start_date': '2026-12-03',
       'exclude_prefixes': ['kitchen/'], 'made_for_kids': True, 'category_id': '1'}
 YT.update(CFG.get('youtube', {}))
 YT_LOG = HERE / 'yt_posted.json'
@@ -45,33 +48,40 @@ def candidates(ig_log, yt_log):
     return out
 
 
+def due_yt_slot(now, yt_log):
+    """The YouTube slot due right now that has no upload yet, else None."""
+    used = {u.get('slot') for u in yt_log['uploaded']}
+    start = dt.date.fromisoformat(YT['start_date'])
+    for day in (now.date() - dt.timedelta(days=1), now.date()):
+        if day < start:
+            continue
+        for s in slots_on(day, YT['slots']):
+            key = s.strftime('%Y-%m-%dT%H:%M')
+            if s <= now < s + dt.timedelta(minutes=YT['window_minutes']) and key not in used:
+                return key
+    return None
+
+
 def decide(now, force=False):
     if not all(os.environ.get(k) for k in SECRETS) and not os.environ.get('YT_DRY_RUN'):
         print('YouTube secrets abhi set nahi hain, YouTube upload skip.')
-        return write_output(yt_folder='')
+        return write_output(yt_folder='', yt_slot='')
     if not YT['enabled'] and not force:
         print('YouTube upload config mein band hai ("enabled": false).')
-        return write_output(yt_folder='')
+        return write_output(yt_folder='', yt_slot='')
     yt_log = load_yt()
     todo = candidates(load_log(), yt_log)
     if not todo:
         print('YouTube: sab reels upload ho chuki hain, kuch baaki nahi.')
-        return write_output(yt_folder='')
+        return write_output(yt_folder='', yt_slot='')
+    slot = 'manual-' + now.strftime('%Y-%m-%dT%H:%M')
     if not force:
-        h0, h1 = (dt.time(*map(int, x.split(':'))) for x in YT['hours'])
-        if not (h0 <= now.time() <= h1):
-            print(f'{now:%H:%M} IST: YouTube upload ka time nahi ({YT["hours"][0]}-{YT["hours"][1]}).')
-            return write_output(yt_folder='')
-        times = [dt.datetime.fromisoformat(u['uploaded_at']).replace(tzinfo=TZ) for u in yt_log['uploaded']]
-        today = [t for t in times if t.date() == now.date()]
-        if len(today) >= YT['max_per_day']:
-            print(f'YouTube: aaj {len(today)} upload ho chuke (limit {YT["max_per_day"]}).')
-            return write_output(yt_folder='')
-        if times and now - max(times) < dt.timedelta(minutes=YT['min_gap_minutes']):
-            print(f'YouTube: pichhla upload {max(times):%H:%M} pe hua, {YT["min_gap_minutes"]} min ka gap chahiye.')
-            return write_output(yt_folder='')
+        slot = due_yt_slot(now, yt_log)
+        if not slot:
+            print(f'{now:%Y-%m-%d %H:%M} IST: abhi koi YouTube slot due nahi hai.')
+            return write_output(yt_folder='', yt_slot='')
     print(f'YouTube: {len(todo)} reels baaki, ab upload: {todo[0]}')
-    write_output(yt_folder=todo[0])
+    write_output(yt_folder=todo[0], yt_slot=slot)
 
 
 # ---------------- YouTube API ----------------
@@ -123,7 +133,7 @@ def metadata(folder):
     }
 
 
-def upload(folder):
+def upload(folder, slot=''):
     video = ROOT / 'reels' / folder / 'reel.mp4'
     size = video.stat().st_size
     meta = metadata(folder)
@@ -139,7 +149,7 @@ def upload(folder):
     st = res.get('status', {})
     print(f"Uploaded: https://youtube.com/shorts/{vid}  (privacy: {st.get('privacyStatus')}, upload: {st.get('uploadStatus')})")
     log = load_yt()
-    log['uploaded'].append({'reel': folder, 'video_id': vid, 'url': f'https://youtube.com/shorts/{vid}',
+    log['uploaded'].append({'reel': folder, 'slot': slot, 'video_id': vid, 'url': f'https://youtube.com/shorts/{vid}',
                             'privacy': st.get('privacyStatus'), 'uploaded_at': dt.datetime.now(TZ).strftime('%Y-%m-%dT%H:%M')})
     save_yt(log)
     if st.get('privacyStatus') != 'public':
@@ -150,13 +160,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('mode', choices=['decide', 'upload', 'check'])
     ap.add_argument('--folder')
+    ap.add_argument('--slot', default='')
     ap.add_argument('--force', action='store_true', help='decide: ignore pacing, pick next reel now')
     ap.add_argument('--now', help='testing only: pretend current IST time, e.g. 2026-12-02T13:10')
     a = ap.parse_args()
     if a.mode == 'check':
         return check()
     if a.mode == 'upload':
-        return upload(a.folder)
+        return upload(a.folder, a.slot)
     now = dt.datetime.fromisoformat(a.now).replace(tzinfo=TZ) if a.now else dt.datetime.now(TZ)
     decide(now, a.force)
 
