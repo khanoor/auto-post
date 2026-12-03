@@ -48,5 +48,8 @@
       },
       "paused": true
     }
+  },
+  "youtube": {
+    "enabled": false
   }
 }
