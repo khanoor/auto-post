@@ -6,7 +6,13 @@ It asks for the OAuth Client ID + Client Secret (from Google Cloud), opens the b
 you pick the YouTube channel account and allow access, then it prints the refresh token.
 Only Python's standard library is used. Nothing is saved to disk.
 """
-import getpass, http.server, json, secrets, urllib.parse, urllib.request, webbrowser
+import getpass, http.server, json, secrets, ssl, urllib.error, urllib.parse, urllib.request, webbrowser
+
+try:  # python.org Python on macOS has no root certificates by default
+    import certifi
+    CTX = ssl.create_default_context(cafile=certifi.where())
+except ImportError:
+    CTX = ssl.create_default_context()
 
 SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly'
 
@@ -46,7 +52,7 @@ if 'error' in got:
 body = urllib.parse.urlencode({'code': got['code'], 'client_id': cid, 'client_secret': csec,
                                'redirect_uri': redirect, 'grant_type': 'authorization_code'}).encode()
 try:
-    tok = json.load(urllib.request.urlopen('https://oauth2.googleapis.com/token', body))
+    tok = json.load(urllib.request.urlopen('https://oauth2.googleapis.com/token', body, context=CTX))
 except urllib.error.HTTPError as e:
     raise SystemExit(f'Token nahi mila: {e.read().decode()[:300]}')
 if 'refresh_token' not in tok:
