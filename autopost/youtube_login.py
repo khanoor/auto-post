@@ -41,7 +41,7 @@ srv = http.server.HTTPServer(('127.0.0.1', 0), H)
 redirect = f'http://127.0.0.1:{srv.server_port}'
 url = 'https://accounts.google.com/o/oauth2/v2/auth?' + urllib.parse.urlencode({
     'client_id': cid, 'redirect_uri': redirect, 'response_type': 'code', 'scope': SCOPES,
-    'access_type': 'offline', 'prompt': 'consent', 'state': state})
+    'access_type': 'offline', 'prompt': 'select_account consent', 'state': state})
 print('\nBrowser khul raha hai. Agar na khule to ye link copy karke browser mein kholo:\n' + url + '\n')
 webbrowser.open(url)
 while 'code' not in got and 'error' not in got:
