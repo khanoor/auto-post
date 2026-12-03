@@ -13,3 +13,7 @@ kitchen/k12_05dec_gajar_halwa
 kitchen/k13_06dec_usa_burger
 kitchen/k14_07dec_hot_chocolate
 kitchen/k15_08dec_masala_noodles
+kitchen/k16_fruit_chaat
+kitchen/k17_chocolate_cake
+kitchen/k18_mexico_tacos
+kitchen/k19_aloo_paratha
