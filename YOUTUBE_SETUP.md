@@ -2,7 +2,7 @@
 
 Bot har reel ko, Instagram pe post hone ke baad, YouTube Shorts pe bhi daal dega.
 - Din 1–3 wali reels (jo Insta pe nahi gayi thi) sabse pehle jayengi, phir baaki purani reels order mein.
-- Ek din mein max 6 Shorts, 2 ghante ke gap pe, subah 8 se raat 10:30 ke beech. Purani reels ~2 hafte mein catch-up ho jayengi.
+- Roz 3 Shorts, Instagram wale time pe: weekday 1 PM, 5 PM, 7:30 PM; weekend 10 AM, 5 PM, 7 PM. Purani reels pehle, story order mein.
 - Kitchen reels YouTube pe nahi jayengi.
 - Har video "Made for kids" mark hogi (bachchon ka content hai, YouTube ka kanoon hai).
 
