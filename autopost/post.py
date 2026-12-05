@@ -230,6 +230,7 @@ def main():
     ap.add_argument('--folder')
     ap.add_argument('--slot')
     ap.add_argument('--force', action='store_true', help='decide: ignore schedule, pick next reel now')
+    ap.add_argument('--series', help='decide --force: pick the next reel of this series (e.g. kitchen) instead of the main queue')
     ap.add_argument('--now', help='testing only: pretend current IST time, e.g. 2026-11-20T13:10')
     a = ap.parse_args()
 
@@ -242,6 +243,13 @@ def main():
 
     log = load_log()
     now = dt.datetime.fromisoformat(a.now).replace(tzinfo=TZ) if a.now else dt.datetime.now(TZ)
+    if a.force and a.series:  # e.g. "kitchen reel abhi post karo"
+        reel = next_reel(log, CFG['series'][a.series]['queue'])
+        if not reel:
+            print(f'series "{a.series}": queue khatam.')
+            return write_output(folder='', slot='')
+        print(f'series "{a.series}": abhi post: {reel}')
+        return write_output(folder=reel, slot=f'manual-{a.series}-' + now.strftime('%Y-%m-%dT%H:%M'))
     slot = due_slot(now, log)
     if a.force and not slot:  # manual run outside a slot window
         slot = 'manual-' + now.strftime('%Y-%m-%dT%H:%M')
