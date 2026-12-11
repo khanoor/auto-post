@@ -17,3 +17,8 @@ kitchen/k16_fruit_chaat
 kitchen/k17_chocolate_cake
 kitchen/k18_mexico_tacos
 kitchen/k19_aloo_paratha
+kitchen/k20_idli_sambar
+kitchen/k21_popcorn_party
+kitchen/k22_jalebi
+kitchen/k23_spain_churros
+kitchen/k24_pani_puri
