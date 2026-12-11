@@ -4,8 +4,8 @@ on:
   schedule:
     # Times are UTC. IST = UTC + 5:30. Runs every 10 min around each posting slot,
     # on odd minutes because GitHub often delays/drops runs scheduled at :00/:15/:30/:45.
-    - cron: '7,17,27,37,47,57 4-6 * * 0,6'   # weekend morning   (10:00 IST slot)
-    - cron: '7,17,27,37,47,57 7-9 * * 1-5'   # weekday afternoon (13:00 IST slot)
+    - cron: '7,17,27,37,47,57 4-9 * * 0,6'   # weekend morning/noon (10:00 + 12:45 IST slots)
+    - cron: '7,17,27,37,47,57 7-9 * * 1-5'   # weekday noon      (12:45 IST funny slot)
     - cron: '7,17,27,37,47,57 13-16 * * *'   # every evening     (19:00 / 19:30 IST slots)
     - cron: '7,17,27,37,47,57 11-13 * * *'   # funny clay reels  (17:00 IST slot)
   workflow_dispatch:
