@@ -22,3 +22,8 @@ kitchen/k21_popcorn_party
 kitchen/k22_jalebi
 kitchen/k23_spain_churros
 kitchen/k24_pani_puri
+kitchen/k25_gulab_jamun
+kitchen/k26_samosa
+kitchen/k27_usa_donuts
+kitchen/k28_italy_pasta
+kitchen/k29_christmas_cookies
