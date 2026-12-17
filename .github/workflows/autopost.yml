@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'auto = schedule ke hisaab se (cron-job.org ke liye) | check = token test | test-upload = upload test | post-next-now = agli reel abhi post karo | post-kitchen-now = agli kitchen reel abhi post karo | yt-check = YouTube login test | yt-upload-now = agli YouTube Short abhi'
+        description: 'auto = schedule ke hisaab se (cron-job.org ke liye) | check = token test | test-upload = upload test | post-next-now = agli reel abhi post karo | post-kitchen-now = agli kitchen reel abhi post karo | yt-check = YouTube login test | yt-upload-now = agli YouTube Short abhi | insights = studio reels ke views/likes/shares ki table (autopost/insights.md)'
         type: choice
-        options: [auto, check, test-upload, post-next-now, post-kitchen-now, yt-check, yt-upload-now]
+        options: [auto, check, test-upload, post-next-now, post-kitchen-now, yt-check, yt-upload-now, insights]
         default: auto
 
 permissions:
@@ -110,3 +110,13 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add autopost/yt_posted.json
           git diff --cached --quiet || (git commit -m "YouTube ${{ steps.yt.outputs.yt_folder }}" && git pull --rebase && git push)
+
+      # ---------------- Insights table (reads only, posts nothing) ----------------
+      - name: Insights table
+        if: inputs.mode == 'insights'
+        run: |
+          python autopost/insights.py --prefix studio/
+          git config user.name "insta-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add autopost/insights.md
+          git diff --cached --quiet || (git commit -m "Insights table (studio reels)" && git pull --rebase && git push)
