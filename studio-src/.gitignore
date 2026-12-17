@@ -1,0 +1,10 @@
+# Back up source only: renders, frames, sounds and compiled programs stay local.
+*
+!*/
+!.gitignore
+!*.cpp
+!*.hpp
+!*.md
+!*.py
+!*.sh
+__pycache__/
