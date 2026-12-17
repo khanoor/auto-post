@@ -15,7 +15,7 @@ Secrets (GitHub Actions env): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 """
 import argparse, datetime as dt, json, os, re
 
-from post import CFG, HERE, ROOT, TZ, caption_for, load_log, slots_on, write_output
+from post import CFG, HERE, ROOT, TZ, caption_for, load_log, queue, slots_on, write_output
 
 # exclude 'day' = Golu series (band 17 Dec 2026), 'kitchen/' = kitchen series
 YT = {'enabled': True,
@@ -63,6 +63,27 @@ def due_yt_slot(now, yt_log):
     return None
 
 
+def same_time_due(now, yt_log):
+    """Series marked "youtube_same_time": true go to YouTube at their own Instagram slot times
+    (e.g. studio reels at 19:17), ahead of the mirror backlog. Returns (reel, slot) or (None, None)."""
+    done = {u['reel'] for u in yt_log['uploaded']}
+    used = {u.get('slot') for u in yt_log['uploaded']}
+    for name, ser in CFG.get('series', {}).items():
+        if not ser.get('youtube_same_time') or ser.get('paused'):
+            continue
+        start = dt.date.fromisoformat(ser['start_date'])
+        for day in (now.date() - dt.timedelta(days=1), now.date()):
+            if day < start:
+                continue
+            for s in slots_on(day, ser['slots']):
+                key = s.strftime('%Y-%m-%dT%H:%M')
+                if s <= now < s + dt.timedelta(minutes=YT['window_minutes']) and key not in used:
+                    reel = next((r for r in queue(ser['queue']) if r not in done), None)
+                    if reel:
+                        return reel, key
+    return None, None
+
+
 def decide(now, force=False):
     if not all(os.environ.get(k) for k in SECRETS) and not os.environ.get('YT_DRY_RUN'):
         print('YouTube secrets abhi set nahi hain, YouTube upload skip.')
@@ -71,6 +92,11 @@ def decide(now, force=False):
         print('YouTube upload config mein band hai ("enabled": false).')
         return write_output(yt_folder='', yt_slot='')
     yt_log = load_yt()
+    if not force:
+        reel, slot = same_time_due(now, yt_log)
+        if reel:
+            print(f'YouTube: same-time series slot {slot}, ab upload: {reel}')
+            return write_output(yt_folder=reel, yt_slot=slot)
     todo = candidates(load_log(), yt_log)
     if not todo:
         print('YouTube: sab reels upload ho chuki hain, kuch baaki nahi.')
