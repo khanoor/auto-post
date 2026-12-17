@@ -2,3 +2,5 @@ studio/s01_18dec_makdi_chef
 studio/s02_19dec_chuzza_vs_keeda
 studio/s03_20dec_kaagaz_ki_naav
 studio/s04_21dec_jugnu_ki_roshni
+studio/s05_22dec_mendhak_ki_chhatri
+studio/s06_23dec_billi_aur_oon_ka_gola
