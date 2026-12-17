@@ -22,6 +22,8 @@ STYLES = {
     'studio/s04_21dec_jugnu_ki_roshni': 'Glowing night',
     'studio/s05_22dec_mendhak_ki_chhatri': 'Woodblock print',
     'studio/s06_23dec_billi_aur_oon_ka_gola': 'Pixel art',
+    'studio/s07_24dec_chhota_rocket': 'Crayon drawing',
+    'studio/s08_25dec_barfila_dost': 'Watercolour',
 }
 
 
