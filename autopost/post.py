@@ -250,8 +250,11 @@ def main():
             return write_output(folder='', slot='')
         print(f'series "{a.series}": abhi post: {reel}')
         return write_output(folder=reel, slot=f'manual-{a.series}-' + now.strftime('%Y-%m-%dT%H:%M'))
-    slot = due_slot(now, log)
-    if a.force and not slot:  # manual run outside a slot window
+    paused = CFG.get('paused')  # main Golu queue band: config.json mein "paused": true (17 Dec 2026 se)
+    if paused:
+        print('Golu (main queue) band hai, sirf funny + kitchen series chalengi.')
+    slot = None if paused else due_slot(now, log)
+    if a.force and not slot and not paused:  # manual run outside a slot window
         slot = 'manual-' + now.strftime('%Y-%m-%dT%H:%M')
     reel = next_reel(log) if slot else None
     if not reel and not a.force:  # extra series with their own queue + time slots (e.g. funny clay reels at 5 PM)

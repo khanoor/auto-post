@@ -17,11 +17,12 @@ import argparse, datetime as dt, json, os, re
 
 from post import CFG, HERE, ROOT, TZ, caption_for, load_log, slots_on, write_output
 
+# exclude 'day' = Golu series (band 17 Dec 2026), 'kitchen/' = kitchen series
 YT = {'enabled': True,
       # same posting times as Instagram (Golu slots + 5 PM funny slot) -> 3 Shorts a day
       'slots': {'weekday': ['13:00', '17:00', '19:30'], 'weekend': ['10:00', '17:00', '19:00']},
       'window_minutes': 150, 'start_date': '2026-12-03',
-      'exclude_prefixes': ['kitchen/'], 'made_for_kids': True, 'category_id': '1'}
+      'exclude_prefixes': ['kitchen/', 'day'], 'made_for_kids': True, 'category_id': '1'}
 YT.update(CFG.get('youtube', {}))
 YT_LOG = HERE / 'yt_posted.json'
 SECRETS = ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN')
