@@ -10,20 +10,20 @@ for a Hindi kids' / family audience (Hinglish captions).
 **NEXT = 1** (3D animated)
 <!-- update this number after every reel; it is the only state the rotation needs -->
 
-Next free posting date: **26 Dec 2026** (studio queue is full up to 25 Dec). One reel per day at 19:17 IST.
+Next free posting date: **3 Jan 2027** (studio queue is full up to 2 Jan; two full rounds done). One reel per day at 19:17 IST.
 
 ## The rotation
 
 | # | Style | Made so far | Source to start from | Render time (20 s) | Key look rules |
 |---|---|---|---|---|---|
-| 1 | 3D animated (cinematic, cartoon-movie look) | s01 Makdi Chef | `legacy/3d-spider/` (SDF ray-march, raw mode) | ~45-60 min | Real 3D, soft key light, ACES, 4 spp + motion blur; characters with big expressive eyes |
-| 2 | Claymation | s02 Chuzza vs Keeda | `legacy/clay/` (raw mode) | ~45 min | Flattened clay slabs, thumbprint bumps, waxy highlight, animate on twos, light flicker |
-| 3 | Paper craft (layered cut paper) | s03 Kaagaz ki Naav | `paper.cpp` + `sound1.cpp` | ~1.5 min | Flat paper layers, drop shadows between layers, pale cut edges, paper grain, spring pop-ups |
-| 4 | Glowing night (light, fireflies) | s04 Jugnu ki Roshni | `glow.cpp` + `sound2.cpp` | ~1.5 min | Dark sky, additive glows + trails, light falling on silhouettes; keep exposure tame (soft knee) |
-| 5 | Japanese woodblock print | s05 Mendhak ki Chhatri | `wood.cpp` + `sound3.cpp` | ~1.5 min | Flat inks + black key lines, bokashi gradients, seigaiha waves, diagonal rain, washi fibres, print border |
-| 6 | 8-bit pixel art | s06 Billi aur Oon ka Gola | `pix.cpp` + `sound4.cpp` | <1 min | 120x213 logical canvas x9, 1-px outlines, Bayer-dithered sky, 12 fps, bitmap icons; chiptune sound |
-| 7 | Crayon drawing | s07 Chhota Rocket | `crayon.cpp` + `sound5.cpp` | ~3 min | Wax hatch fills over paper tooth, wobbly boiling outlines on twos, kid-drawing shapes; cap bitrate (big files) |
-| 8 | Watercolour storybook | s08 Barfila Dost | `water.cpp` + `sound6.cpp` | ~5 min | Transparent multiply washes, pigment pooling at wobbly edges, granulation, pen lines, white gouache highlights |
+| 1 | 3D animated (cinematic, cartoon-movie look) | s01 Makdi Chef, s09 Chhotu Penguin | `pen.cpp` + `rm3d.hpp` + `sound7.cpp` (faster; legacy: `legacy/3d-spider/`) | ~7 min | Real 3D, soft key light, ACES, 4 spp + motion blur; characters with big expressive eyes |
+| 2 | Claymation | s02 Chuzza vs Keeda, s10 Motu Haathi | `haathi.cpp` + `rm3d.hpp` + `sound8.cpp` (legacy: `legacy/clay/`) | ~10 min | Flattened clay slabs, thumbprint bumps, waxy highlight, animate on twos, light flicker |
+| 3 | Paper craft (layered cut paper) | s03 Kaagaz ki Naav, s11 Laali aur Surajmukhi | `paper2.cpp` + `sound9.cpp` | ~1.5 min | Flat paper layers, drop shadows between layers, pale cut edges, paper grain, spring pop-ups |
+| 4 | Glowing night (light, fireflies) | s04 Jugnu ki Roshni, s12 Chhota Taara | `taara.cpp` + `sound10.cpp` | ~1.5 min | Dark sky, additive glows + trails, light falling on silhouettes; keep exposure tame (soft knee) |
+| 5 | Japanese woodblock print | s05 Mendhak ki Chhatri, s13 Kachhue ki Sawaari | `wood2.cpp` + `sound11.cpp` | ~1.5 min | Flat inks + black key lines, bokashi gradients, seigaiha waves, diagonal rain, washi fibres, print border |
+| 6 | 8-bit pixel art | s06 Billi aur Oon ka Gola, s14 Bholu ka Naya Saal | `pixny.cpp` + `sound12.cpp` | <1 min | 120x213 logical canvas x9, 1-px outlines, Bayer-dithered sky, 12 fps, bitmap icons; chiptune sound |
+| 7 | Crayon drawing | s07 Chhota Rocket, s15 Kukdoo ki Nayi Subah | `kukdoo.cpp` + `sound13.cpp` | ~3 min | Wax hatch fills over paper tooth, wobbly boiling outlines on twos, kid-drawing shapes; cap bitrate (big files) |
+| 8 | Watercolour storybook | s08 Barfila Dost, s16 Khargosh ki Patang | `patang.cpp` + `sound14.cpp` | ~5 min | Transparent multiply washes, pigment pooling at wobbly edges, granulation, pen lines, white gouache highlights |
 
 Shared code: `common.hpp` (math, SDFs, threaded frame loop, PNG output, `RAW_SRGB` for display-colour styles),
 `synth.hpp` (plucks, bells, pads, noise, glides, rumble, reverb, WAV), `sheet.py` (contact sheet of `fNNN.png`).
@@ -54,3 +54,5 @@ Shared code: `common.hpp` (math, SDFs, threaded frame loop, PNG output, `RAW_SRG
   `DYLD_LIBRARY_PATH`); it reads PNG pipes but not raw video, hence `tools/raw2png-ffmpeg.py` for the legacy renderers.
   If a normal `ffmpeg` is installed later, `render.sh` uses it automatically.
 - Only the source code is backed up to GitHub (`studio-src/.gitignore` keeps renders, binaries and frames out).
+
+Shared helpers: `sfx.hpp` (chirp, boing, splash, thud, pop, sparkle, tune, chords on top of `synth.hpp`); `picture.sh <binary> <outdir> <frames>` renders the picture only, so several reels can be queued one after another.

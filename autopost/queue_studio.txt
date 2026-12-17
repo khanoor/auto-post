@@ -6,3 +6,11 @@ studio/s05_22dec_mendhak_ki_chhatri
 studio/s06_23dec_billi_aur_oon_ka_gola
 studio/s07_24dec_chhota_rocket
 studio/s08_25dec_barfila_dost
+studio/s09_26dec_chhotu_penguin
+studio/s10_27dec_motu_haathi
+studio/s11_28dec_laali_surajmukhi
+studio/s12_29dec_chhota_taara
+studio/s13_30dec_kachhue_ki_sawaari
+studio/s14_31dec_bholu_naya_saal
+studio/s15_01jan_kukdoo_ki_nayi_subah
+studio/s16_02jan_khargosh_ki_patang

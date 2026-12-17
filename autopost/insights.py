@@ -24,6 +24,14 @@ STYLES = {
     'studio/s06_23dec_billi_aur_oon_ka_gola': 'Pixel art',
     'studio/s07_24dec_chhota_rocket': 'Crayon drawing',
     'studio/s08_25dec_barfila_dost': 'Watercolour',
+    'studio/s09_26dec_chhotu_penguin': '3D animated',
+    'studio/s10_27dec_motu_haathi': 'Claymation',
+    'studio/s11_28dec_laali_surajmukhi': 'Paper craft',
+    'studio/s12_29dec_chhota_taara': 'Glowing night',
+    'studio/s13_30dec_kachhue_ki_sawaari': 'Woodblock print',
+    'studio/s14_31dec_bholu_naya_saal': 'Pixel art',
+    'studio/s15_01jan_kukdoo_ki_nayi_subah': 'Crayon drawing',
+    'studio/s16_02jan_khargosh_ki_patang': 'Watercolour',
 }
 
 
