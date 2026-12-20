@@ -27,3 +27,6 @@ kitchen/k26_samosa
 kitchen/k27_usa_donuts
 kitchen/k28_italy_pasta
 kitchen/k29_christmas_cookies
+kitchen/k30_new_year_cupcakes
+kitchen/k31_chole_bhature
+kitchen/k32_corn_cheese_pops
