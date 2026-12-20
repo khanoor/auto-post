@@ -7,16 +7,16 @@ for a Hindi kids' / family audience (Hinglish captions).
 
 ## Next style
 
-**NEXT = 1** (3D animated)
+**NEXT = 2** (Claymation)
 <!-- update this number after every reel; it is the only state the rotation needs -->
 
-Next free posting date: **3 Jan 2027** (studio queue is full up to 2 Jan; two full rounds done). One reel per day at 19:17 IST.
+Next free posting date: **4 Jan 2027** (studio queue is full up to 3 Jan; s17 on 3 Jan was 3D). One reel per day at 19:17 IST.
 
 ## The rotation
 
 | # | Style | Made so far | Source to start from | Render time (20 s) | Key look rules |
 |---|---|---|---|---|---|
-| 1 | 3D animated (cinematic, cartoon-movie look) | s01 Makdi Chef, s09 Chhotu Penguin | `pen.cpp` + `rm3d.hpp` + `sound7.cpp` (faster; legacy: `legacy/3d-spider/`) | ~7 min | Real 3D, soft key light, ACES, 4 spp + motion blur; characters with big expressive eyes |
+| 1 | 3D animated (cinematic, cartoon-movie look) | s01 Makdi Chef, s09 Chhotu Penguin, s17 Ped ki Kahani (`tree3d.cpp`, 12 s) | `pen.cpp` + `rm3d.hpp` + `sound7.cpp` (faster; legacy: `legacy/3d-spider/`) | ~7 min | Real 3D, soft key light, ACES, 4 spp + motion blur; characters with big expressive eyes |
 | 2 | Claymation | s02 Chuzza vs Keeda, s10 Motu Haathi | `haathi.cpp` + `rm3d.hpp` + `sound8.cpp` (legacy: `legacy/clay/`) | ~10 min | Flattened clay slabs, thumbprint bumps, waxy highlight, animate on twos, light flicker |
 | 3 | Paper craft (layered cut paper) | s03 Kaagaz ki Naav, s11 Laali aur Surajmukhi | `paper2.cpp` + `sound9.cpp` | ~1.5 min | Flat paper layers, drop shadows between layers, pale cut edges, paper grain, spring pop-ups |
 | 4 | Glowing night (light, fireflies) | s04 Jugnu ki Roshni, s12 Chhota Taara | `taara.cpp` + `sound10.cpp` | ~1.5 min | Dark sky, additive glows + trails, light falling on silhouettes; keep exposure tame (soft knee) |
