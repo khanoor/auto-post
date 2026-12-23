@@ -1,7 +1,7 @@
 # Studio reel styles: rotation guide
 
 When the owner says **"make video"** (or "make N videos"), make each new reel in the **next style of the rotation**,
-one style per video, then move the pointer. After style 8, start again at style 1.
+one style per video, then move the pointer. After style 9, start again at style 1.
 Every reel is a **new original story** (no copyrighted characters), 9:16, 1080x1920, 24 fps, ~20 s,
 for a Hindi kids' / family audience (Hinglish captions).
 
@@ -10,7 +10,7 @@ for a Hindi kids' / family audience (Hinglish captions).
 **NEXT = 2** (Claymation)
 <!-- update this number after every reel; it is the only state the rotation needs -->
 
-Next free posting date: **4 Jan 2027** (studio queue is full up to 3 Jan; s17 on 3 Jan was 3D). One reel per day at 19:17 IST.
+Next free posting date: **5 Jan 2027** (studio queue is full up to 4 Jan; s18 on 4 Jan is style 9, flat explainer). One reel per day at 19:17 IST.
 
 ## The rotation
 
@@ -24,6 +24,7 @@ Next free posting date: **4 Jan 2027** (studio queue is full up to 3 Jan; s17 on
 | 6 | 8-bit pixel art | s06 Billi aur Oon ka Gola, s14 Bholu ka Naya Saal | `pixny.cpp` + `sound12.cpp` | <1 min | 120x213 logical canvas x9, 1-px outlines, Bayer-dithered sky, 12 fps, bitmap icons; chiptune sound |
 | 7 | Crayon drawing | s07 Chhota Rocket, s15 Kukdoo ki Nayi Subah | `kukdoo.cpp` + `sound13.cpp` | ~3 min | Wax hatch fills over paper tooth, wobbly boiling outlines on twos, kid-drawing shapes; cap bitrate (big files) |
 | 8 | Watercolour storybook | s08 Barfila Dost, s16 Khargosh ki Patang | `patang.cpp` + `sound14.cpp` | ~5 min | Transparent multiply washes, pigment pooling at wobbly edges, granulation, pen lines, white gouache highlights |
+| 9 | Flat explainer (vector motion graphics + Hindi voice-over) | s18 Chand ka Safar (rocket Earth to Moon, 31 s, 4 Jan) | `rocket.cpp` + `sound15.cpp` + `timeline15.hpp` | ~4.5 min (31 s) | Flat fills + ink outlines, one character centre-stage, top banner, pinned fact cards, caption pill with saffron/green tabs, sunburst on big beats; keep text inside y -0.56..0.80 (Instagram UI) |
 
 Shared code: `common.hpp` (math, SDFs, threaded frame loop, PNG output, `RAW_SRGB` for display-colour styles),
 `synth.hpp` (plucks, bells, pads, noise, glides, rumble, reverb, WAV), `sheet.py` (contact sheet of `fNNN.png`).
@@ -56,3 +57,8 @@ Shared code: `common.hpp` (math, SDFs, threaded frame loop, PNG output, `RAW_SRG
 - Only the source code is backed up to GitHub (`studio-src/.gitignore` keeps renders, binaries and frames out).
 
 Shared helpers: `sfx.hpp` (chirp, boing, splash, thud, pop, sparkle, tune, chords on top of `synth.hpp`); `picture.sh <binary> <outdir> <frames>` renders the picture only, so several reels can be queued one after another.
+
+Style 9 extras: on-screen text is rendered once with macOS CoreText (`./out15/render --texts | ./tools/textmask.sh out15/text.bin`),
+and the Hindi voice-over comes from the built-in male voice Aman (en_IN, reads Devanagari), pitched down a little (DEEP 0.92; 0.84 was too deep) for a fuller male voice (owner wants male, not Lekha); write the opening line in Hinglish Latin letters (Aman read the Devanagari opening as non-Hindi), via `tools/vo15.sh out15/vo`. Time the scenes to the voice clips
+(measure them first), so these reels run longer than 20 s. The Remotion ffmpeg has no `fps`/`select` filters: pull check
+frames with the full build in `../.venv` (`imageio_ffmpeg`).

@@ -33,6 +33,7 @@ STYLES = {
     'studio/s15_01jan_kukdoo_ki_nayi_subah': 'Crayon drawing',
     'studio/s16_02jan_khargosh_ki_patang': 'Watercolour',
     'studio/s17_03jan_ped_ki_kahani': '3D animated',
+    'studio/s18_04jan_chand_ka_safar': 'Flat explainer',
 }
 
 
