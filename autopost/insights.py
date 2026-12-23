@@ -44,6 +44,7 @@ STYLES = {
     'studio/s26_12jan_machhar_zyaada_kyun_kaatte': 'Flat explainer',
     'studio/s27_13jan_hawaai_jahaaz_kaise_udta': 'Flat explainer',
     'studio/s28_14jan_patang_kaise_udti': 'Flat explainer',
+    'studio/s29_15jan_internet_samundar_ke_neeche': 'Flat explainer',
 }
 
 
