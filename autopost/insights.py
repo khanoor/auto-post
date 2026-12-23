@@ -34,6 +34,16 @@ STYLES = {
     'studio/s16_02jan_khargosh_ki_patang': 'Watercolour',
     'studio/s17_03jan_ped_ki_kahani': '3D animated',
     'studio/s18_04jan_chand_ka_safar': 'Flat explainer',
+    'studio/s19_05jan_aasmaan_neela_kyun': 'Flat explainer',
+    'studio/s20_06jan_baarish_kaise_hoti': 'Flat explainer',
+    'studio/s21_07jan_indradhanush_kaise_banta': 'Flat explainer',
+    'studio/s22_08jan_bijli_pehle_awaaz_baad': 'Flat explainer',
+    'studio/s23_09jan_chaand_shakal_badalta': 'Flat explainer',
+    'studio/s24_10jan_ped_khaana_kaise_banaate': 'Flat explainer',
+    'studio/s25_11jan_dil_kitni_baar_dhadakta': 'Flat explainer',
+    'studio/s26_12jan_machhar_zyaada_kyun_kaatte': 'Flat explainer',
+    'studio/s27_13jan_hawaai_jahaaz_kaise_udta': 'Flat explainer',
+    'studio/s28_14jan_patang_kaise_udti': 'Flat explainer',
 }
 
 

@@ -5,12 +5,19 @@ one style per video, then move the pointer. After style 9, start again at style 
 Every reel is a **new original story** (no copyrighted characters), 9:16, 1080x1920, 24 fps, ~20 s,
 for a Hindi kids' / family audience (Hinglish captions).
 
+## Owner's rule since 23 Dec 2026: one style for everything
+
+**Every new studio reel uses style 9 (Flat explainer) with the same voice as "Chand ka Safar"** (`rocket.cpp` look,
+`sound15.cpp` mix, `tools/vo15.sh` voice: Aman, DEEP 0.92, opening line in Hinglish Latin letters). Format: an
+educational "Kya aap jaante hain?" reel, Hindi voice-over, Hinglish captions, fact cards, ending with a question +
+"comment karke batao". The 9-style rotation below is paused; keep it only as a record of past reels.
+
 ## Next style
 
 **NEXT = 2** (Claymation)
 <!-- update this number after every reel; it is the only state the rotation needs -->
 
-Next free posting date: **5 Jan 2027** (studio queue is full up to 4 Jan; s18 on 4 Jan is style 9, flat explainer). One reel per day at 19:17 IST.
+Next free posting date: **15 Jan 2027** (studio queue is full up to 14 Jan; s18-s28 on 4-14 Jan are all style 9, flat explainer). One reel per day at 19:17 IST.
 
 ## The rotation
 
@@ -24,7 +31,7 @@ Next free posting date: **5 Jan 2027** (studio queue is full up to 4 Jan; s18 on
 | 6 | 8-bit pixel art | s06 Billi aur Oon ka Gola, s14 Bholu ka Naya Saal | `pixny.cpp` + `sound12.cpp` | <1 min | 120x213 logical canvas x9, 1-px outlines, Bayer-dithered sky, 12 fps, bitmap icons; chiptune sound |
 | 7 | Crayon drawing | s07 Chhota Rocket, s15 Kukdoo ki Nayi Subah | `kukdoo.cpp` + `sound13.cpp` | ~3 min | Wax hatch fills over paper tooth, wobbly boiling outlines on twos, kid-drawing shapes; cap bitrate (big files) |
 | 8 | Watercolour storybook | s08 Barfila Dost, s16 Khargosh ki Patang | `patang.cpp` + `sound14.cpp` | ~5 min | Transparent multiply washes, pigment pooling at wobbly edges, granulation, pen lines, white gouache highlights |
-| 9 | Flat explainer (vector motion graphics + Hindi voice-over) | s18 Chand ka Safar (rocket Earth to Moon, 31 s, 4 Jan) | `rocket.cpp` + `sound15.cpp` + `timeline15.hpp` | ~4.5 min (31 s) | Flat fills + ink outlines, one character centre-stage, top banner, pinned fact cards, caption pill with saffron/green tabs, sunburst on big beats; keep text inside y -0.56..0.80 (Instagram UI) |
+| 9 | Flat explainer (vector motion graphics + Hindi voice-over) | s18 Chand ka Safar (rocket Earth to Moon, 31 s, 4 Jan); s19-s28 science explainers (5-14 Jan) | s18: `rocket.cpp` + `sound15.cpp` + `timeline15.hpp`; s19+: `flatNN.cpp` + `reelNN.hpp` + `soundNN.cpp` on the shared `flat.hpp`/`soundflat.hpp` toolkit, voice lines in `voice/sNN.md`, built with `tools/voflat.py sNN` then `tools/flatreel.sh NN [check]` | ~4.5 min (31 s) | Flat fills + ink outlines, one character centre-stage, top banner, pinned fact cards, caption pill with saffron/green tabs, sunburst on big beats; keep text inside y -0.56..0.80 (Instagram UI) |
 
 Shared code: `common.hpp` (math, SDFs, threaded frame loop, PNG output, `RAW_SRGB` for display-colour styles),
 `synth.hpp` (plucks, bells, pads, noise, glides, rumble, reverb, WAV), `sheet.py` (contact sheet of `fNNN.png`).
