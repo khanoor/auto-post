@@ -45,6 +45,11 @@ STYLES = {
     'studio/s27_13jan_hawaai_jahaaz_kaise_udta': 'Flat explainer',
     'studio/s28_14jan_patang_kaise_udti': 'Flat explainer',
     'studio/s29_15jan_internet_samundar_ke_neeche': 'Flat explainer',
+    'studio/s30_16jan_jwaalamukhi_kaise_phat-ta': 'Flat explainer',
+    'studio/s31_17jan_haathi_paani_kaise_peeta': 'Flat explainer',
+    'studio/s32_18jan_oont_registaan_mein_kaise': 'Flat explainer',
+    'studio/s33_19jan_everest_par_zinda_kaise': 'Flat explainer',
+    'studio/s34_20jan_paani_se_bijli_kaise': 'Flat explainer',
 }
 
 

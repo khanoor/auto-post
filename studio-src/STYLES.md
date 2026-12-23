@@ -17,7 +17,7 @@ educational "Kya aap jaante hain?" reel, Hindi voice-over, Hinglish captions, fa
 **NEXT = 2** (Claymation)
 <!-- update this number after every reel; it is the only state the rotation needs -->
 
-Next free posting date: **16 Jan 2027** (studio queue is full up to 15 Jan; s18-s29 on 4-15 Jan are all style 9, flat explainer). One reel per day at 19:17 IST.
+Next free posting date: **21 Jan 2027** (studio queue is full up to 20 Jan; s18-s34 on 4-20 Jan are all style 9, flat explainer). One reel per day at 19:17 IST.
 
 ## The rotation
 
