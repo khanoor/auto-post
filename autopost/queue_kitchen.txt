@@ -30,3 +30,8 @@ kitchen/k29_christmas_cookies
 kitchen/k30_new_year_cupcakes
 kitchen/k31_chole_bhature
 kitchen/k32_corn_cheese_pops
+kitchen/k33_fluffy_pancakes
+kitchen/k34_vada_pav
+kitchen/k35_veg_biryani
+kitchen/k36_paneer_tikka
+kitchen/k37_ice_cream_sundae
