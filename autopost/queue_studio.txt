@@ -37,3 +37,8 @@ studio/s36_22jan_machhli_saans_kaise_leti
 studio/s37_23jan_samundar_khaara_kyun
 studio/s38_24jan_phone_par_awaaz_kaise
 studio/s39_25jan_bhookamp_kyun_aata
+studio/s40_26jan_gantantra_diwas_kyun
+studio/s41_27jan_hum_chheenkte_kyun
+studio/s42_28jan_taare_timtimaate_kyun
+studio/s43_29jan_barf_tairti_kyun
+studio/s44_30jan_cheentiyaan_line_mein_kyun
