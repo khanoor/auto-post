@@ -74,14 +74,14 @@ static V3 pixel(const St& s, float x, float y) {
         float rk = std::min(sdPoly(r1, 6, p), sdPoly(r2, 5, p)) - 0.012f;
         ink(c, rk, ROCK);
         if (rk < 0) fill(c, std::fabs(std::fmod(p.x * 3 + p.y * 7 + 10.f, 1.f) - 0.5f) - 0.03f, ROCKD, 0.5f);
-        float a = E(PH[1][0] + 0.6, PH[1][0] + 1.6, t);
+        float a = E(PH[1][1] - 0.3, PH[1][1] + 0.5, t);
         for (int k = 0; k < 10; k++) {  // salt grains carried off with the run-off
             float u = (float)std::fmod(t * 0.35 + k * 0.1, 1.0);
             V2 sp{-0.28f + 0.05f * k, -0.06f - 0.34f * u};
             salt(c, p, sp + V2{0.03f * u * (k % 2 ? 1.f : -1.f), 0}, 0.011f, a * (1 - sstep(0.8f, 1.f, u)));
         }
         ground(c, p, -0.42f, hx(0x6f7a5a));
-        tag(c, p, rl::T_SALT, {0.33f, -0.05f}, SP(PH[1][0] + 1.0, 0.5, t), CREAM, INK);
+        tag(c, p, rl::T_SALT, {0.33f, -0.05f}, SP(PH[1][1], 0.5, t), CREAM, INK);
         break; }
     case 2: {  // rivers carry the salt to the sea
         fill(c, p.y - 0.28f, LAND);
@@ -157,7 +157,7 @@ static V3 pixel(const St& s, float x, float y) {
         for (int k = 0; k < 4; k++) {
             V2 h{-0.4f + 0.27f * k, -0.38f};
             float sh = SP(SC[5] + 0.3 + 0.2 * k, 0.6, t);
-            ink(c, std::max(ell(p, h, {0.1f, 0.09f * sh}), h.y - p.y), WHT, 0.003f);
+            if (sh > 0.02f) ink(c, std::max(ell(p, h, {0.1f, 0.09f * sh}), h.y - p.y), WHT, 0.003f);
         }
         ground(c, p, -0.45f, hx(0xdcbf7c));
         Face f = wf(t, t < rl::QT);

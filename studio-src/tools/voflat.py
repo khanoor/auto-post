@@ -9,6 +9,7 @@ SRC = HERE.parent
 DEEP = float(os.environ.get('DEEP', '0.92'))
 VOICE, RATE = os.environ.get('VOICE', 'Aman'), os.environ.get('RATE', '180')
 GAP, LEAD, TAIL = 0.4, 0.3, 1.1
+AGREE, MAXTAKES = int(os.environ.get('AGREE', '3')), int(os.environ.get('MAXTAKES', '15'))  # see best_take()
 
 
 def ffmpeg():
@@ -32,6 +33,33 @@ def phrases(path):
     return segs, n / 48000
 
 
+def wav_dur(p):
+    w = wave.open(str(p)); return w.getnframes() / w.getframerate()
+
+
+def best_take(line, raw):
+    """Aman is not reliable: the same text sometimes comes out clipped (0.8 s instead of 3 s) or garbled (8 s).
+    The proper reading always has exactly the same length, so speak the line until one length has come out
+    AGREE times (at most MAXTAKES tries) and keep that take. Stops with an error if no length repeats enough."""
+    seen = {}
+    for k in range(MAXTAKES):
+        p = raw.with_name(f'{raw.stem}_{k}.wav')
+        subprocess.run(['say', '-v', VOICE, '-r', RATE, '--file-format=WAVE', '--data-format=LEI16@48000', '-o', str(p), line], check=True)
+        key = round(wav_dur(p), 2)
+        seen.setdefault(key, []).append(p)
+        if len(seen[key]) >= AGREE:
+            break
+    key = max(seen, key=lambda d: (len(seen[d]), d))
+    print(f'   takes { {d: len(v) for d, v in seen.items()} } -> {key:.2f}')
+    if len(seen[key]) < AGREE:
+        for v in seen.values():
+            for p in v: p.unlink(missing_ok=True)
+        sys.exit(f'Aman gave no stable reading for: {line}\n(the speech voice is glitching; restart the Mac and run again)')
+    seen[key][0].replace(raw)
+    for v in seen.values():
+        for p in v: p.unlink(missing_ok=True)
+
+
 def main():
     rid = sys.argv[1]; num = rid.lstrip('s')
     lines = [l.strip() for l in (SRC / 'voice' / f'{rid}.md').read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')]
@@ -43,7 +71,7 @@ def main():
     t = LEAD
     for i, line in enumerate(lines):
         raw, v = out / f'raw{i}.wav', out / f'v{i}.wav'
-        subprocess.run(['say', '-v', VOICE, '-r', RATE, '--file-format=WAVE', '--data-format=LEI16@48000', '-o', str(raw), line], check=True)
+        best_take(line, raw)
         subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-y', '-i', str(raw), '-af', af, '-ar', '48000', '-ac', '1', '-c:a', 'pcm_s16le', str(v)], check=True)
         raw.unlink()
         ph, dur = phrases(v)

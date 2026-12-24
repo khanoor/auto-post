@@ -4,7 +4,7 @@
 namespace rl {
 using namespace tl;
 constexpr const char* OUT = "out37"; constexpr int KEY = -2;
-constexpr double QT = PH[5][1] + 1.4;  // "aapne kabhi samundar ka paani chakha hai?"
+constexpr double QT = PH[5][1];  // "aapne kabhi samundar ka paani chakha hai?"
 enum { B0, B1, B2, B3, B4, B5, K0, K1, K2, K3, K4, K5, K6, K7, K8, K9,
        C0a, C0b, C1a, C1b, C2a, C2b, C3a, C3b, C3c, C3d, C4a, C4b, P1, P2, P3,
        QM, T_SALT, T_RIVER, T_SEA, T_VAPOR, T_YEARS, T_GUJ, NT };
