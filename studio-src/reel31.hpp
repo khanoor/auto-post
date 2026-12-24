@@ -20,7 +20,7 @@ constexpr TDef TX[NT] = {
 constexpr int BAN[NL] = {B0, B1, B2, B3, B4, B5};
 constexpr CapE CAPS[] = {{0, K0}, {PH[0][1], K1}, {SC[1], K2}, {PH[1][3], K3}, {SC[2], K4}, {SC[3], K5}, {SC[4], K6},
                          {SC[5], K7}, {PH[5][2], K8}, {PH[5][3], K9}};
-constexpr CardE CARDS[] = {{0, 2, C0a, C0b, 0, PH[0][1] + 0.1}, {1, 2, C1a, C1b, 1, PH[1][3]}, {2, 2, C2a, C2b, 1, PH[2][1]},
+constexpr CardE CARDS[] = {{0, 2, C0a, C0b, 0, PH[0][1] + 0.1}, {1, 2, C1a, C1b, 1, PH[1][3]}, {2, 2, C2a, C2b, 1, V[2] + 1.3},
                            {3, 2, C3a, C3b, 0, V[3] + 0.5}, {4, 0, C4a, C4b, 0, V[4] + 0.4}, {4, 1, C4c, C4d, 1, PH[4][2]}};
 constexpr PillE PILLS[] = {{5, 3, P1, PH[5][2] + 0.3, 0.5}};
 constexpr double EXTRA_POPS[] = {V[3] + 1.2, SC[5] + 0.6};

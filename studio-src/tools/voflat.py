@@ -44,7 +44,10 @@ def best_take(line, raw):
     seen = {}
     for k in range(MAXTAKES):
         p = raw.with_name(f'{raw.stem}_{k}.wav')
-        subprocess.run(['say', '-v', VOICE, '-r', RATE, '--file-format=WAVE', '--data-format=LEI16@48000', '-o', str(p), line], check=True)
+        try:  # Aman sometimes hangs forever on a take
+            subprocess.run(['say', '-v', VOICE, '-r', RATE, '--file-format=WAVE', '--data-format=LEI16@48000', '-o', str(p), line], check=True, timeout=40)
+        except subprocess.TimeoutExpired:
+            p.unlink(missing_ok=True); continue
         key = round(wav_dur(p), 2)
         seen.setdefault(key, []).append(p)
         if len(seen[key]) >= AGREE:

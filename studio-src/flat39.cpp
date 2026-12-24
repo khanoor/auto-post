@@ -60,7 +60,7 @@ static V3 pixel(const St& s, float x, float y) {
     V2 P{x, y};
     float z = 1 + 0.07f * s.push;
     V2 p{x / z, (y - 0.05f) / z + 0.05f};
-    float shake = s.sc == 3 ? (float)(std::max(0.0, 1 - (t - PH[3][2]) / 1.6) * (t > PH[3][2] ? 1 : 0)) : 0.f;
+    float shake = s.sc == 3 ? (float)(std::max(0.0, 1 - (t - PH[3][1]) / 1.6) * (t > PH[3][1] ? 1 : 0)) : 0.f;
     if (shake > 0) p = p + V2{0.025f * shake * (float)std::sin(t * 70), 0.018f * shake * (float)std::sin(t * 53 + 1)};
     V3 c = vgrad(p, hx(0x7bc2f2), hx(0xe2f3ff));
     switch (s.sc) {
@@ -105,9 +105,9 @@ static V3 pixel(const St& s, float x, float y) {
         arrow(c, p, {0.45f - mv, -0.17f}, {0.12f - mv, -0.17f}, 0.016f, YEL, a);
         break; }
     case 3: {  // pressure builds, then the rocks slip suddenly
-        float pr = E(V[3], PH[3][2], t);
-        bool slip = t >= PH[3][2];
-        float lift = slip ? 0.05f * E(PH[3][2], PH[3][2] + 0.15, t) : 0.f;
+        float pr = E(V[3], PH[3][1], t);
+        bool slip = t >= PH[3][1];
+        float lift = slip ? 0.05f * E(PH[3][1], PH[3][1] + 0.15, t) : 0.f;
         section(c, p, t, lift, slip ? 0.f : pr, 0);
         float tl = shake * 0.25f * (float)std::sin(t * 40);
         house(c, p, {-0.3f, 0.02f + lift}, 1.f, tl); tree(c, p, {-0.15f, 0.03f + lift}, 1.f, -tl);
@@ -118,12 +118,12 @@ static V3 pixel(const St& s, float x, float y) {
         }
         V2 mc{0.0f, 0.36f};  // pressure bar
         ink(c, rbox(p, mc, {0.2f, 0.03f}, 0.03f), hx(0x2a2f45), 0.003f);
-        float fw = 0.19f * (slip ? 1 - E(PH[3][2], PH[3][2] + 0.6, t) : pr);
+        float fw = 0.19f * (slip ? 1 - E(PH[3][1], PH[3][1] + 0.6, t) : pr);
         if (fw > 0.005f) fill(c, rbox(p, mc + V2{-0.19f + fw, 0}, {fw, 0.02f}, 0.02f), mix(YEL, RED, pr));
         text(c, p, rl::T_PRESS, mc + V2{0, 0.06f}, 1, INK);
-        float bp = SP(PH[3][2], 0.4, t);
+        float bp = SP(PH[3][1], 0.4, t);
         if (slip) {
-            for (int k = 0; k < 8; k++) { float u = (float)std::fmod((t - PH[3][2]) * 0.8 + k * 0.125, 1.0); fill(c, len(p - V2{-0.4f + 0.11f * k, 0.06f + 0.1f * u}) - 0.012f * (1 - u), hx(0xc9b08a), 1 - u); }
+            for (int k = 0; k < 8; k++) { float u = (float)std::fmod((t - PH[3][1]) * 0.8 + k * 0.125, 1.0); fill(c, len(p - V2{-0.4f + 0.11f * k, 0.06f + 0.1f * u}) - 0.012f * (1 - u), hx(0xc9b08a), 1 - u); }
             text(c, p, rl::T_BOOM, {0, 0.24f}, bp * (1 + 0.05f * shake), RED);
         }
         break; }
@@ -148,9 +148,9 @@ static V3 pixel(const St& s, float x, float y) {
         V2 tc{0.02f + wob, -0.02f};
         ink(c, rbox(p, tc, {0.3f, 0.025f}, 0.008f), WOOD, 0.004f);
         for (int k = -1; k <= 1; k += 2) ink(c, rbox(p, tc + V2{k * 0.26f, -0.17f}, {0.015f, 0.15f}, 0.004f), WOOD, 0.004f);
-        float hide = E(V[5] - 0.1, PH[5][1] + 0.3, t);
+        float hide = E(V[5] - 0.1, PH[5][0] + 1.3, t);
         V2 kc = V2{0.42f, -0.24f} * (1 - hide) + V2{0.02f, -0.24f} * hide;
-        float cover = E(PH[5][1] + 1.6, PH[5][1] + 2.0, t), hold = E(PH[5][2] - 0.1, PH[5][2] + 0.3, t);
+        float cover = E(PH[5][1] - 0.1, PH[5][1] + 0.3, t), hold = E(PH[5][2] - 0.1, PH[5][2] + 0.3, t);
         V2 hd = kc + V2{0, 0.07f - 0.02f * cover};
         if (hold > 0) fill(c, sdSeg(p, kc + V2{0.05f, 0.01f}, kc + V2{0.05f, 0.01f} + (tc + V2{0.245f, -0.2f} - kc - V2{0.05f, 0.01f}) * hold) - 0.014f, hx(0x2f80ed));
         ink(c, ell(p, kc, {0.09f, 0.07f}), hx(0x2f80ed));

@@ -130,14 +130,14 @@ static V3 pixel(const St& s, float x, float y) {
         tower(c, p, {0.04f, -0.4f}, 0.52f, t + 0.3);
         tower(c, p, {0.27f, -0.4f}, 0.6f, t + 0.6);
         for (int i = 0; i < 4; i++) fill(c, sdSeg(p, pts[i], pts[i + 1]) - 0.003f, WAVEC, 0.35f);
-        float u = clampf((float)(t - V[4] - 0.3) / (float)(PH[4][1] - V[4] - 0.3), 0, 1) * 4;
+        float u = clampf((float)(t - V[4] - 0.3) / (float)(PH[4][1] + 1.2 - V[4] - 0.3), 0, 1) * 4;
         int i = std::min(3, (int)u); float fr = u - i;
         V2 dot = pts[i] + (pts[i + 1] - pts[i]) * fr;
         fill(c, len(p - dot) - 0.03f, YEL, 0.35f);
         ink(c, len(p - dot) - 0.016f, YEL, 0.003f);
         Face f1 = pf(t, true), f2 = pf(t + 1, u >= 4);
         tunnu(c, p, {-0.44f, -0.28f}, 0.5f, t, f1, 0.1f);
-        tunnu(c, p, {0.44f, -0.26f}, 0.5f, t, f2, -0.1f, 0, E(PH[4][1], PH[4][1] + 0.3, t));
+        tunnu(c, p, {0.44f, -0.26f}, 0.5f, t, f2, -0.1f, 0, E(PH[4][1] + 1.2, PH[4][1] + 1.5, t));
         break; }
     case 5: {  // the speaker turns it back into a voice
         sunburst(c, p, {0, 0.05f}, (float)t * 0.3f, SP(SC[5], 0.8, t) * 0.55f, 1.2f, hx(0xfff0a0));

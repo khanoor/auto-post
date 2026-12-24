@@ -115,7 +115,7 @@ static V3 pixel(const St& s, float x, float y) {
             fill(c, rbox(p, o + V2{0, -0.01f}, V2{0.016f, 0.036f} * b, 0.006f), WATER);
             ink(c, rbox(p, o + V2{0, 0.058f * b}, V2{0.01f, 0.01f} * b, 0.003f), hx(0x3f8fd8), 0.002f);
         }
-        tag(c, p, rl::T_8L, {0.07f, 0.4f}, SP(PH[2][1], 0.5, t), YEL, INK);
+        tag(c, p, rl::T_8L, {0.07f, 0.4f}, SP(V[2] + 1.3, 0.5, t), YEL, INK);
         break; }
     case 3: {  // curl to the mouth and pour
         float cu = E(V[3], V[3] + 1.0, t);

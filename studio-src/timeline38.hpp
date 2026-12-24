@@ -2,10 +2,10 @@
 #pragma once
 namespace tl {
 constexpr int NL = 6, MAXPH = 4;
-constexpr double V[NL] = {0.30, 3.38, 7.77, 11.62, 16.24, 20.28};
-constexpr double D[NL] = {2.68, 3.99, 3.45, 4.23, 3.64, 9.51};
-constexpr double SC[NL] = {0.00, 3.13, 7.52, 11.37, 15.99, 20.03};
-constexpr double PH[NL][MAXPH] = {{0.31, 0.76, 99.00, 99.00}, {3.38, 99.00, 99.00, 99.00}, {7.78, 9.98, 99.00, 99.00}, {11.63, 14.49, 99.00, 99.00}, {16.24, 19.07, 99.00, 99.00}, {20.31, 23.26, 24.83, 28.66}};
-constexpr double END = 30.9167;
-constexpr int FRAMES = 742;
+constexpr double V[NL] = {0.30, 3.99, 9.52, 14.37, 19.00, 23.27};
+constexpr double D[NL] = {3.29, 5.13, 4.45, 4.23, 3.87, 8.04};
+constexpr double SC[NL] = {0.00, 3.74, 9.27, 14.12, 18.75, 23.02};
+constexpr double PH[NL][MAXPH] = {{0.30, 1.36, 99.00, 99.00}, {4.00, 5.71, 99.00, 99.00}, {9.57, 12.57, 99.00, 99.00}, {14.38, 17.24, 99.00, 99.00}, {19.00, 20.68, 22.02, 99.00}, {23.28, 26.52, 28.03, 30.22}};
+constexpr double END = 32.4167;
+constexpr int FRAMES = 778;
 }

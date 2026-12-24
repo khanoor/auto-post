@@ -147,7 +147,7 @@ static V3 pixel(const St& s, float x, float y) {
             float hd = std::max(ell(p, hc, {0.045f, 0.06f}), p.y - (hc.y + 0.01f + 0.012f * std::fabs(std::sin(p.x * 120))));
             ink(c, hd, SHELL);
         }
-        float g = E(V[2] + 0.6, PH[2][3] + 0.8, t);
+        float g = E(V[2] + 0.6, PH[2][2] + 0.8, t);
         int n = 3 + (int)(4 * g);
         Face f = cf(t); f.open = std::fmod(t * 3.0, 1.0) < 0.5 && t > V[2] + 1.0; f.look = {0.8f, 0.2f};
         rangoli(c, p, {0.3f - 0.06f * std::min(nb, 3.f), 0.07f + 0.03f * g}, {1, 0}, 0.95f, n, 0.8f + 0.4f * g, t, f);
@@ -203,7 +203,7 @@ static V3 pixel(const St& s, float x, float y) {
         pupa(c, p, {-0.33f, 0.2f}, 0.06f, 1, true);
         float fly = E(V[5] - 0.2, V[5] + 1.2, t);
         V2 o = V2{-0.3f, 0.2f} * (1 - fly) + V2{0.02f, 0.08f + 0.025f * (float)std::sin(t * 2.2)} * fly;
-        Face f = cf(t, t < PH[5][3]); f.look = {0, 0.3f};
+        Face f = cf(t, t < PH[5][2]); f.look = {0, 0.3f};
         butterfly(c, p, o, 0.4f + 0.9f * fly, t, 0.5f + 0.45f * (float)std::cos(t * 9), f);
         break; }
     }

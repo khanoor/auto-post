@@ -18,11 +18,11 @@ constexpr TDef TX[NT] = {
     {0, 120, "?"}, {0, 32, "PLATES"}, {0, 64, "DHADAM!"}, {0, 32, "INDIA"}, {0, 32, "ASIA"}, {0, 32, "HIMALAYA"}, {0, 30, "DABAAV"},
 };
 constexpr int BAN[NL] = {B0, B1, B2, B3, B4, B5};
-constexpr CapE CAPS[] = {{0, K0}, {PH[0][1], K1}, {SC[1], K2}, {PH[1][2], K3}, {SC[2], K4}, {SC[3], K5}, {PH[3][2], K6},
+constexpr CapE CAPS[] = {{0, K0}, {PH[0][1], K1}, {SC[1], K2}, {PH[1][2], K3}, {SC[2], K4}, {SC[3], K5}, {PH[3][1], K6},
                          {SC[4], K7}, {PH[4][1], K8}, {SC[5], K9}, {PH[5][3], K10}, {PH[5][4], K11}};
 constexpr CardE CARDS[] = {{0, 2, C0a, C0b, 0, PH[0][1] + 0.1}, {1, 2, C1a, C1b, 1, PH[1][2]}, {2, 2, C2a, C2b, 0, V[2] + 0.8},
-                           {3, 2, C3a, C3b, 0, PH[3][2] + 0.2}, {4, 2, C4a, C4b, 1, PH[4][1]}};
-constexpr PillE PILLS[] = {{5, 3, P1, PH[5][1] + 0.2, 1.1}};
+                           {3, 2, C3a, C3b, 0, PH[3][1] + 0.2}, {4, 2, C4a, C4b, 1, PH[4][1]}};
+constexpr PillE PILLS[] = {{5, 3, P1, PH[5][0] + 1.05, 1.2}};
 constexpr double EXTRA_POPS[] = {PH[4][1]};
-constexpr double RUMBLES[] = {PH[3][2] - 0.05, PH[3][2] + 0.8};
+constexpr double RUMBLES[] = {PH[3][1] - 0.05, PH[3][1] + 0.8};
 }
