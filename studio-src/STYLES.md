@@ -17,7 +17,7 @@ educational "Kya aap jaante hain?" reel, Hindi voice-over, Hinglish captions, fa
 **NEXT = 2** (Claymation)
 <!-- update this number after every reel; it is the only state the rotation needs -->
 
-Next free posting date: **31 Jan 2027** (studio queue is full up to 30 Jan; s18-s44 on 4-30 Jan are all style 9, flat explainer). One reel per day at 19:17 IST.
+Next free posting date: **5 Feb 2027** (studio queue is full up to 4 Feb; s18-s49 on 4 Jan - 4 Feb are all style 9, flat explainer; s45-s49 tell the fact as a story with characters, built on `story.hpp`). One reel per day at 19:17 IST.
 
 Every reel carries the channel watermark **round2.ai**: white, 40% opacity, Arial Rounded Bold 62 px, centred left-right at y=1350 of 1920 (just above the bottom caption). `render.sh` adds it automatically through `tools/watermark.sh` (set `WATERMARK=0` to skip); for a finished video run `./tools/watermark.sh in.mp4 out.mp4`. Reels from 4 Jan (s18) onward have it; s01-s17 do not.
 

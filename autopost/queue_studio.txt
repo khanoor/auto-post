@@ -42,3 +42,8 @@ studio/s41_27jan_hum_chheenkte_kyun
 studio/s42_28jan_taare_timtimaate_kyun
 studio/s43_29jan_barf_tairti_kyun
 studio/s44_30jan_cheentiyaan_line_mein_kyun
+studio/s45_31jan_jugnu_kaise_chamakta
+studio/s46_01feb_popcorn_phootta_kyun
+studio/s47_02feb_shehad_kaise_banta
+studio/s48_03feb_saanp_jeebh_kyun
+studio/s49_04feb_din_raat_kaise

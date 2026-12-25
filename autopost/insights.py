@@ -60,6 +60,11 @@ STYLES = {
     'studio/s42_28jan_taare_timtimaate_kyun': 'Flat explainer',
     'studio/s43_29jan_barf_tairti_kyun': 'Flat explainer',
     'studio/s44_30jan_cheentiyaan_line_mein_kyun': 'Flat explainer',
+    'studio/s45_31jan_jugnu_kaise_chamakta': 'Flat explainer',
+    'studio/s46_01feb_popcorn_phootta_kyun': 'Flat explainer',
+    'studio/s47_02feb_shehad_kaise_banta': 'Flat explainer',
+    'studio/s48_03feb_saanp_jeebh_kyun': 'Flat explainer',
+    'studio/s49_04feb_din_raat_kaise': 'Flat explainer',
 }
 
 
