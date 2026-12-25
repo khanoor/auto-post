@@ -4,6 +4,12 @@
 #include "sfx.hpp"
 #include "flatdefs.hpp"
 #include "hcues.hpp"
+#ifndef PULSE
+#define PULSE 0          // 1 = suspense reel (set in soundmN.cpp)
+#endif
+#ifndef WARM_AT
+#define WARM_AT 1e9      // time from which the music turns warm and major
+#endif
 #include <algorithm>
 #include <cstring>
 #include <string>
@@ -38,6 +44,12 @@ static void cue(Mix& m, const CueE& q) {
     case CALL: glide(m, t, 0.7, 330, 262, 0.045f * a, -0.2f, 0.95f, 0.5f); glide(m, t + 0.8, 1.0, 349, 247, 0.045f * a, 0.2f, 0.95f, 0.5f); break;
     case CLOTH: noise(m, t, 0.6, 900, 2600, 0.12f * a, 0, 0.15, 0.8, 0.4f); break;
     case SHIMMER: for (int k = 0; k < 9; k++) bell(m, t + 0.07 * k, midi(74 + (k * 7) % 17), 0.02f * a, 0.12f * (k - 4), 1.3, 0.9f); break;
+    case RING: for (int r = 0; r < 2; r++) for (int k = 0; k < 9; k++) bell(m, t + r * 0.62 + k * 0.045, k & 1 ? 1320 : 1050, 0.028f * a, 0.1f, 0.12, 0.35f); break;
+    case DING: bell(m, t, midi(81), 0.09f * a, 0.1f, 1.2, 0.6f); bell(m, t + 0.32, midi(77), 0.08f * a, 0.1f, 1.6, 0.6f); break;
+    case PING: bell(m, t, midi(88), 0.06f * a, 0.1f, 0.35, 0.4f); bell(m, t + 0.09, midi(93), 0.06f * a, 0.1f, 0.6, 0.4f); break;
+    case WHINE: glide(m, t, 0.28, 620, 940, 0.045f * a, -0.1f, 0.4f, 0.2f); glide(m, t + 0.32, 0.4, 900, 560, 0.045f * a, -0.1f, 0.4f, 0.2f); break;
+    case LOCK: noise(m, t, 0.05, 2600, 1400, 0.25f * a, 0, 0.001, 2, 0.3f); thud(m, t + 0.09, 0.16f * a); noise(m, t + 0.1, 0.05, 1800, 900, 0.22f * a, 0, 0.001, 2, 0.3f); break;
+    case HUM: glide(m, t, 2.6, 70, 128, 0.11f * a, 0, 0.3f, 0.3f); noise(m, t, 2.6, 240, 420, 0.06f * a, 0, 0.4, 1.2, 0.3f); break;
     case BEAT: for (int k = 0; k < 2; k++) { glide(m, t + 0.19 * k, 0.13, 74, 44, 0.3f * a * (1 - 0.3f * k), 0, 0.1f, 0.15f); } break;
     }
 }
@@ -48,9 +60,16 @@ int main() {
     std::vector<float> duck(m.n(), 0.f);
     for (int i = 0; i < NL; i++) { size_t s0 = size_t(V[i] * SR); for (size_t k = 0; k < vo[i].size(); k++) { m.add(s0 + k, vo[i][k] / vpk * 0.62f, 0, 0.1f); if (s0 + k < duck.size() && std::fabs(vo[i][k]) > 0.02f) duck[s0 + k] = 1; } }
     const int root[4] = {38, 38, 34, 37};
-    for (int b = 0; b * 4.0 < END; b++) { int r = root[b % 4] + rl::KEY; double t = b * 4.0; for (int n : {r, r + 7, r + 12, r + 15}) pad(bed, t, 4.0, midi(n), n == r ? 0.05f : 0.022f, 0.2f * ((n & 1) ? 1 : -1), 0.8f, 1.2); }
+    for (int b = 0; b * 4.0 < END; b++) { int r = root[b % 4] + rl::KEY; double t = b * 4.0; if (t > WARM_AT - 2) break; for (int n : {r, r + 7, r + 12, r + 15}) pad(bed, t, 4.0, midi(n), n == r ? 0.05f : 0.022f, 0.2f * ((n & 1) ? 1 : -1), 0.8f, 1.2); }
     for (double t = 0; t < END; t += 5.3) noise(bed, t, 5.5, 380, 520, 0.035f, (float)std::sin(t), 2.2, 1.6, 0.5f);
     const int box[16] = {74, 0, 77, 0, 81, 0, 80, 0, 77, 0, 74, 0, 73, 0, 0, 0};
+    if (PULSE) {
+        const int arp[8] = {62, 69, 65, 69, 62, 70, 65, 68};
+        for (int k = 0; k * 0.5 < std::min<double>(END - 1.5, WARM_AT); k++) { noise(bed, k * 0.5, 0.03, k & 1 ? 2400 : 3300, 1800, 0.05f, k & 1 ? 0.25f : -0.25f, 0.001, 3, 0.3f); if (k > 7) bell(bed, k * 0.5, midi(arp[k % 8] + rl::KEY), 0.02f, 0.25f * (k & 1 ? 1 : -1), 0.7, 0.5f); }
+        const int ch[4][3] = {{50, 57, 66}, {47, 54, 62}, {43, 55, 59}, {45, 57, 64}}, mel[16] = {78, 0, 81, 0, 86, 0, 85, 81, 79, 0, 83, 0, 81, 0, 0, 0};
+        for (int b = 0; WARM_AT + b * 3.0 < END; b++) for (int n : ch[b % 4]) pad(bed, WARM_AT + b * 3.0, std::min(3.2, END - WARM_AT - b * 3.0), midi(n), 0.034f, 0.2f * ((n & 1) ? 1 : -1), 0.7f, 0.8);
+        for (int k = 0; WARM_AT + k * 0.375 < END - 0.8; k++) if (mel[k % 16]) bell(bed, WARM_AT + k * 0.375, midi(mel[k % 16]), 0.032f, 0.3f * (float)std::sin(k), 1.4, 0.7f);
+    } else
     for (int k = 0; k * 0.5 < END - 1.5; k++) if (box[k % 16]) bell(bed, 0.2 + k * 0.5, midi(box[k % 16] + rl::KEY), 0.026f, 0.3f * (float)std::sin(k), 1.6, 0.8f);
     float env = 0;
     for (size_t i = 0; i < m.n(); i++) { env += (duck[i] - env) * (duck[i] > env ? 1.f / (0.05f * SR) : 1.f / (0.35f * SR)); float g = 1 - 0.5f * env; m.L[i] += bed.L[i] * g; m.R[i] += bed.R[i] * g; m.sendL[i] += bed.sendL[i] * g; m.sendR[i] += bed.sendR[i] * g; }

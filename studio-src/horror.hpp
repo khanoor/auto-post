@@ -187,15 +187,16 @@ static void dial(V3& c, V2 p, V2 o, float r, float hr, float mn, V3 rim, V3 fc, 
 
 // ---------------------------------------------------------------- UI: same place and font as the other reels, midnight colours
 struct Cam { V2 a, b; float za, zb; };
+static V3 UIA = BLOODR, UIT = hx(0xff6a5a);  // accent and title colour (suspense.hpp makes them teal)
 template <int NC>
 static void drawH(V3& c, V2 P, double t, int title, const CapE (&caps)[NC], const Cam&) {
     float s = 0.85f + 0.15f * SP(0.1, 0.7, t); V2 h{(tw(title) * 0.5f + 0.045f) * s, 0.04f * s};
-    ink(c, rbox(P, {0, 0.79f}, h, 0.012f), hx(0x14152c), 0.003f); fill(c, std::fabs(rbox(P, {0, 0.79f}, h, 0.012f) + 0.007f) - 0.0012f, BLOODR); text(c, P, title, {0, 0.79f}, s, hx(0xff6a5a));
+    ink(c, rbox(P, {0, 0.79f}, h, 0.012f), hx(0x14152c), 0.003f); fill(c, std::fabs(rbox(P, {0, 0.79f}, h, 0.012f) + 0.007f) - 0.0012f, UIA); text(c, P, title, {0, 0.79f}, s, UIT);
     int ci = 0; for (int i = 0; i < NC; i++) if (t >= caps[i].t) ci = i;
     float k = 0.88f + 0.12f * (ci ? SP(caps[ci].t, 0.6, t) : 1.f); int id = caps[ci].id; V2 o{0, -0.56f}, b{(tw(id) * 0.5f + 0.04f) * k, 0.048f * k};
     fill(c, rbox(P, o + V2{0.006f, -0.009f}, b, 0.014f) - 0.004f, V3{0, 0, 0}, 0.5f);
     ink(c, rbox(P, o, b, 0.014f), hx(0x17182f), 0.0035f); fill(c, std::fabs(rbox(P, o, b, 0.014f) + 0.004f) - 0.0012f, hx(0x7a80b8));
-    for (int j = -1; j <= 1; j += 2) ink(c, rbox(P, o + V2{j * (b.x - 0.035f), b.y}, {0.024f, 0.0065f}, 0.004f), BLOODR, 0.002f);
+    for (int j = -1; j <= 1; j += 2) ink(c, rbox(P, o + V2{j * (b.x - 0.035f), b.y}, {0.024f, 0.0065f}, 0.004f), UIA, 0.002f);
     text(c, P, id, o, k, BONE);
 }
 struct St { double t; int sc; float lt, u, push, black; };

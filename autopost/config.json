@@ -72,6 +72,19 @@
       },
       "youtube_same_time": true
     },
+    "suspense": {
+      "queue": "queue_suspense.txt",
+      "start_date": "2026-12-30",
+      "slots": {
+        "weekday": [
+          "22:14"
+        ],
+        "weekend": [
+          "22:14"
+        ]
+      },
+      "youtube_same_time": true
+    },
     "special": {
       "queue": "queue_special.txt",
       "start_date": "2027-01-26",
