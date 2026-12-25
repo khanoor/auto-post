@@ -49,7 +49,7 @@ Shared code: `common.hpp` (math, SDFs, threaded frame loop, PNG output, `RAW_SRG
 5. Check: ffprobe line shows 480 frames / 20.0 s; pull frames from `outN/final.mp4` into a sheet and look;
    sound levels steady (no long silences, peak < 1.0). File must be < 95 MB (GitHub limit 100 MB).
 6. Schedule: on a branch, add `reels/studio/sNN_DDmon_name/reel.mp4` + `caption.txt` (Hinglish line, question for comments,
-   8 hashtags, `---` then "Post time: shaam 7:17 baje (DD Dec)"), append the folder to `autopost/queue_studio.txt`,
+   8 hashtags, a `Keywords: a, b, c` line with at least 30 plain keywords (Instagram caption; `yt.py` moves them to YouTube tags), `---` then "Post time: shaam 7:17 baje (DD Dec)"), append the folder to `autopost/queue_studio.txt`,
    add the folder + style name to `STYLES` in `autopost/insights.py`.
 7. Simulate the bot day by day on a scratch copy (`post.py decide --now ...`, `yt.py decide --now ...` with `YT_DRY_RUN=1`)
    and confirm each studio reel lands on its own day at 19:17 on Instagram and YouTube.

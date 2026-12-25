@@ -145,8 +145,23 @@ def check():
     print(f'YouTube pe baaki reels: {len(todo)}; agli: {todo[0] if todo else "-"}')
 
 
+def fit_tags(tags, limit=480):
+    # YouTube allows 500 characters of tags; a tag with a space counts 2 more (quotes), each comma 1. Over the limit the upload fails.
+    out, used = [], 0
+    for t in dict.fromkeys(t.strip() for t in tags):
+        n = len(t) + (2 if ' ' in t else 0) + 1
+        if t and used + n <= limit:
+            out.append(t)
+            used += n
+    return out
+
+
 def metadata(folder):
     cap = caption_for(folder)
+    # "Keywords: a, b, c" stays in the Instagram caption; YouTube bans keyword lists in descriptions, so there they become tags
+    m = re.search(r'^Keywords:(.*)$', cap, re.M)
+    words = m.group(1).split(',') if m else []
+    cap = re.sub(r'\n*^Keywords:.*$', '', cap, flags=re.M).strip()
     lines = [l.strip() for l in cap.splitlines() if l.strip()]
     tags = re.findall(r'#(\w+)', cap)
     first = next((l for l in lines if not l.startswith('#')), folder.split('/')[-1].replace('_', ' '))
@@ -154,7 +169,7 @@ def metadata(folder):
     title = first if len(first) <= 88 else first[:85].rstrip() + '...'
     desc = cap.replace('<', '').replace('>', '') + '\n\n#Shorts'
     return {
-        'snippet': {'title': f'{title} #Shorts', 'description': desc[:4900], 'tags': tags[:15],
+        'snippet': {'title': f'{title} #Shorts', 'description': desc[:4900], 'tags': fit_tags(words + tags) if words else tags[:15],
                     'categoryId': YT['category_id'], 'defaultLanguage': 'hi', 'defaultAudioLanguage': 'hi'},
         'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': YT['made_for_kids'], 'embeddable': True},
     }
