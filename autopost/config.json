@@ -58,6 +58,19 @@
         ]
       },
       "youtube_same_time": true
+    },
+    "special": {
+      "queue": "queue_special.txt",
+      "start_date": "2027-01-26",
+      "slots": {
+        "weekday": [
+          "17:07"
+        ],
+        "weekend": [
+          "17:07"
+        ]
+      },
+      "youtube_same_time": true
     }
   }
 }
