@@ -1,0 +1,129 @@
+# Hindi voice from ElevenLabs. Same outputs as tools/voflat.py and tools/vophrase.py: out<NN>/vo/v<i>.wav + timeline<NN>.hpp
+#   python3 -I tools/vo11.py voices                     list the voices of the account
+#   python3 -I tools/vo11.py sample s45 VOICE [VOICE..]  first 2 lines of a script in each voice -> outvo11/<name>.mp3
+#   python3 -I tools/vo11.py s45 VOICE [--seed N]        the whole reel (--dry: only count characters)
+# The key is read from the macOS Keychain (service "elevenlabs") or $ELEVENLABS_API_KEY; it is never printed or stored in the repo.
+# The whole script is one request (steady tone from line to line), then cut at the character times ElevenLabs returns and
+# rebuilt with fixed gaps. Answers are kept in outvo11/cache, so repeating a command costs no credits.
+# Only the script text is sent. Write every line in Devanagari: Latin letters may be read as English.
+import array, base64, glob, hashlib, json, math, os, pathlib, re, subprocess, sys, urllib.error, urllib.request, wave
+
+SRC = pathlib.Path(__file__).resolve().parent.parent
+API, MODEL, SR = 'https://api.elevenlabs.io', 'eleven_v4', 48000
+LEAD, GAP, TAIL = 0.3, 0.6, 1.1
+OUT = SRC / 'outvo11'
+
+
+def key():
+    k = os.environ.get('ELEVENLABS_API_KEY', '').strip()
+    if not k: k = subprocess.run(['security', 'find-generic-password', '-s', 'elevenlabs', '-w'], capture_output=True, text=True).stdout.strip()
+    return k or sys.exit('No ElevenLabs key found. Save it once with:  security add-generic-password -U -a elevenlabs -s elevenlabs -w')
+
+
+def call(path, body=None):
+    req = urllib.request.Request(API + path, json.dumps(body).encode() if body else None, {'xi-api-key': key(), 'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r: return json.load(r)
+    except urllib.error.HTTPError as e: sys.exit(f'ElevenLabs answered {e.code}: {e.read().decode("utf-8", "replace")[:400]}')
+
+
+def speak(text, voice, seed):  # -> mp3 path, character start times, character end times
+    body = {'text': text, 'model_id': MODEL, 'language_code': 'hi', 'seed': seed, 'voice_settings': {'stability': 0.5}}
+    c = OUT / 'cache' / (hashlib.sha256(json.dumps([voice, body], sort_keys=True).encode()).hexdigest()[:20] + '.json'); c.parent.mkdir(parents=True, exist_ok=True)
+    if not c.exists(): c.write_text(json.dumps(call(f'/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128', body)))
+    r = json.loads(c.read_text()); a = r['alignment']; mp3 = c.with_suffix('.mp3'); mp3.write_bytes(base64.b64decode(r['audio_base64']))
+    if ''.join(a['characters']) != text: sys.exit('The returned timing does not match the script text; nothing written.')
+    return mp3, a['character_start_times_seconds'], a['character_end_times_seconds']
+
+
+def ff(i, o, af='anull'):
+    exe = glob.glob(str(SRC / '../../.venv/lib/python3*/site-packages/imageio_ffmpeg/binaries/ffmpeg-*'))[0]
+    subprocess.run([exe, '-loglevel', 'error', '-y', '-i', str(i), '-af', af, '-ar', str(SR), '-ac', '1', '-c:a', 'pcm_s16le', str(o)], check=True)
+
+
+def read(p):
+    with wave.open(str(p)) as w: return array.array('h', w.readframes(w.getnframes()))
+
+
+def write(p, a):
+    with wave.open(str(p), 'wb') as w: w.setparams((1, 2, SR, 0, 'NONE', '')); w.writeframes(a.tobytes())
+
+
+def quiet(sec): return array.array('h', bytes(2 * int(sec * SR)))
+
+
+def onsets(a):  # starts of the parts separated by >= 110 ms of quiet (drives the pictures, as in the other voice tools)
+    r, q = [0.0], 0
+    for n in range(0, len(a), 480):
+        if max(map(abs, a[n:n + 480])) < 500: q += 1
+        else:
+            if q >= 11 and n / SR > 0.3: r.append(n / SR)
+            q = 0
+    return r
+
+
+def script(rid):  # lines of voice/<rid>.md; " | " marks a phrase start
+    ls = [l.strip() for l in (SRC / 'voice' / f'{rid}.md').read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')]
+    for i, l in enumerate(ls):
+        if not re.search('[\u0900-\u097f]', l): print(f'note: line {i} is in Latin letters and may be read as English: {l[:50]}')
+    return [[p.strip() for p in l.split(' | ')] for l in ls]
+
+
+def save(rid, tool, lines, full, V, D, PH, PS):  # loudness, one file per line, timeline<NN>.hpp (also used by tools/voomega.py)
+    num = rid.lstrip('s'); vo = SRC / f'out{num}' / 'vo'; vo.mkdir(parents=True, exist_ok=True)
+    write(vo / 'full_raw.wav', full)
+    ff(vo / 'full_raw.wav', vo / 'full.wav', 'highpass=f=60,acompressor=threshold=0.25:ratio=1.8:attack=10:release=120,loudnorm=I=-16:TP=-1.5:LRA=11')
+    done = read(vo / 'full.wav')
+    for i in range(len(lines)): write(vo / f'v{i}.wav', done[int(V[i] * SR):int((V[i] + D[i] + 0.1) * SR)])
+    end = math.ceil((V[-1] + D[-1] + TAIL) * 24) / 24; f = lambda v: ', '.join(f'{x:.2f}' for x in v)
+    g = lambda M, m: ', '.join('{' + f(r + [99.0] * (m - len(r))) + '}' for r in M); mp, ms = max(map(len, PH)), max(map(len, PS))
+    (SRC / f'timeline{num}.hpp').write_text(f'''// generated by tools/{tool}.py {rid} - do not edit; re-run it after changing voice/{rid}.md
+#pragma once
+namespace tl {{
+constexpr int NL = {len(lines)}, MAXPH = {mp};
+constexpr double V[NL] = {{{f(V)}}};
+constexpr double D[NL] = {{{f(D)}}};
+constexpr double SC[NL] = {{{f([0.0] + [v - 0.25 for v in V[1:]])}}};
+constexpr double PH[NL][MAXPH] = {{{g(PH, mp)}}};
+constexpr double PS[NL][{ms}] = {{{g(PS, ms)}}};  // phrase starts only
+constexpr double END = {end:.4f};
+constexpr int FRAMES = {round(end * 24)};
+}}
+''')
+    print(f'wrote timeline{num}.hpp, {len(lines)} lines, {end:.1f} s')
+
+
+def reel(rid, voice, seed, dry):
+    lines = script(rid); parts = [' '.join(l) for l in lines]; text = '\n\n'.join(parts)
+    print(f'{rid}: {len(text)} characters')
+    if dry: return
+    num = rid.lstrip('s'); vo = SRC / f'out{num}' / 'vo'; vo.mkdir(parents=True, exist_ok=True)
+    mp3, st, en = speak(text, voice, seed); ff(mp3, vo / 'el_raw.wav'); a = read(vo / 'el_raw.wav')
+    pos, at = 0, []
+    for p in parts: at.append((pos, pos + len(p))); pos += len(p) + 2
+    full, V, D, PH, PS = quiet(LEAD), [], [], [], []
+    for i, (x, y) in enumerate(at):
+        lo = (en[at[i - 1][1] - 1] + st[x]) / 2 if i else 0.0; hi = (en[y - 1] + st[at[i + 1][0]]) / 2 if i + 1 < len(at) else len(a) / SR
+        s = a[int(lo * SR):int(hi * SR)]; on = [n for n in range(0, len(s), 240) if max(map(abs, s[n:n + 240])) > 250]
+        if not on: sys.exit(f'line {i} came back silent; try another --seed')
+        cut = max(0, on[0] - 1200); s = s[cut:on[-1] + 3600]; t0 = len(full) / SR
+        V.append(t0); D.append(len(s) / SR); PH.append([t0 + o for o in onsets(s)]); ps, c = [], x
+        for k, p in enumerate(lines[i]): ps.append(t0 if k == 0 else max(t0, t0 + st[c] - lo - cut / SR)); c += len(p) + 1
+        PS.append(ps); full += s + quiet(GAP)
+    save(rid, 'vo11', lines, full, V, D, PH, PS)
+
+
+def main():
+    a = sys.argv[1:]; seed, dry = 7, '--dry' in a; a = [x for x in a if x != '--dry']
+    if '--seed' in a: k = a.index('--seed'); seed = int(a[k + 1]); del a[k:k + 2]
+    if a == ['voices']:
+        for v in call('/v2/voices?page_size=100')['voices']:
+            l = v.get('labels') or {}; print(v['voice_id'], '|', v['name'], '|', l.get('gender', ''), l.get('age', ''), l.get('accent', ''), l.get('language', ''))
+    elif a[:1] == ['sample'] and len(a) > 2:
+        text = '\n\n'.join(' '.join(l) for l in script(a[1])[1:3]); OUT.mkdir(exist_ok=True)
+        for v in a[2:]: p = OUT / f'{a[1]}_{v}.mp3'; p.write_bytes(speak(text, v, seed)[0].read_bytes()); print(p)
+    elif len(a) == 2 or (dry and len(a) == 1): reel(a[0], a[-1], seed, dry)
+    else: sys.exit('usage: vo11.py voices | sample sNN VOICE.. | sNN VOICE [--seed N] [--dry]')
+
+
+if __name__ == '__main__': main()
