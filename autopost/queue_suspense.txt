@@ -1,3 +1,5 @@
 suspense/m01_30dec_lift_ka_13th_floor
 suspense/m02_31dec_anjaan_number
 suspense/m03_01jan_laal_suitcase
+suspense/m04_02jan_gaon_ka_chor
+suspense/m05_03jan_band_ghadi_ka_raaz
