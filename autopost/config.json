@@ -39,10 +39,10 @@
       "start_date": "2026-11-24",
       "slots": {
         "weekday": [
-          "21:45"
+          "20:30"
         ],
         "weekend": [
-          "21:45"
+          "20:30"
         ]
       }
     },
@@ -64,10 +64,11 @@
       "start_date": "2026-12-25",
       "slots": {
         "weekday": [
+          "12:45",
           "22:14"
         ],
         "weekend": [
-          "22:14"
+          "12:45"
         ]
       },
       "youtube_same_time": true
@@ -77,10 +78,10 @@
       "start_date": "2026-12-30",
       "slots": {
         "weekday": [
-          "22:14"
+          "12:45"
         ],
         "weekend": [
-          "22:14"
+          "12:45"
         ]
       },
       "youtube_same_time": true
