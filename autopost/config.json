@@ -48,13 +48,13 @@
     },
     "studio": {
       "queue": "queue_studio.txt",
-      "start_date": "2026-12-18",
+      "start_date": "2026-12-30",
       "slots": {
         "weekday": [
-          "19:17"
+          "19:15"
         ],
         "weekend": [
-          "19:17"
+          "19:15"
         ]
       },
       "youtube_same_time": true
