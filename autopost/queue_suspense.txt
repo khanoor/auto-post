@@ -3,3 +3,8 @@ suspense/m02_31dec_anjaan_number
 suspense/m03_01jan_laal_suitcase
 suspense/m04_02jan_gaon_ka_chor
 suspense/m05_03jan_band_ghadi_ka_raaz
+suspense/n01_05jan_20_rupaye_ka_note
+suspense/n02_06jan_khaali_kursi
+suspense/n03_07jan_photo_mein_paanchva
+suspense/n04_08jan_raat_ka_doodhwala
+suspense/n05_09jan_aakhri_panna
