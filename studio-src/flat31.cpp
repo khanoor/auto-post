@@ -126,7 +126,7 @@ static V3 pixel(const St& s, float x, float y) {
             float u = (float)std::fmod(t * 3 + i / 6.0, 1.0);
             drop(c, p, m + V2{0.08f - 0.07f * u, 0.04f - 0.03f * u + 0.02f * std::sin(i * 2.f)}, 0.01f, 1 - u);
         }
-        tag(c, p, rl::T_GULP, m + V2{0.32f, 0.08f}, SP(V[3] + 1.2, 0.5, t), CREAM, BLUE);
+        tag(c, p, rl::T_GULP, {0.36f, 0.37f}, SP(V[3] + 1.2, 0.5, t), CREAM, BLUE);
         break; }
     case 4: {  // 100-200 litres a day = 10-20 buckets
         Face f = gf(t, true);

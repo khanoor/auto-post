@@ -15,6 +15,20 @@ VOICE, SPEED, INGAP = 'hm_omega', 1.12, 0.42  # speed 1.12 chosen 2026-12-28 (0.
 K = vo11.SRC / '../../tts-kokoro/model'
 
 
+# Spellings that make the engine drop the silent "a" or keep an ending; only for speaking, the script stays normal Hindi.
+SAY = {'लगभग': 'लग्भग', 'जनवरी': 'जन्वरी', 'गणतंत्र': 'गण्तंत्र', 'मतलब': 'मत्लब', 'बचपन': 'बच्पन', 'सरपंच': 'सर्पंच', 'हँसने': 'हँस्ने', 'धँसते': 'धँस्ते',
+       'पहचान': 'पह्चान', 'पहुँचता': 'पहुँच्ता', 'पहुँचती': 'पहुँच्ती', 'चढ़ते': 'चढ़्ते', 'बढ़ता': 'बढ़्ता', 'गड़गड़ाहट': 'गड़्गड़ाहट', 'गलफड़े': 'गल्फड़े', 'गलफड़ों': 'गल्फड़ों',
+       'शुभकामनाएँ': 'शुभकामनायें', 'लिफ्ट': 'लिफ़्ट', 'सॉफ्ट': 'सॉफ़्ट', 'फोन': 'फ़ोन', 'बर्फ': 'बर्फ़', 'फोटो': 'फ़ोटो', 'फेवरेट': 'फ़ेवरेट', 'फेरोमोन': 'फ़ेरोमोन'}
+
+
+def say(t):  # the danda is dropped by the engine (and the pause with it), so it becomes a full stop
+    def w(m):
+        x = m.group(0).replace('\u095c', '\u0921\u093c').replace('\u095d', '\u0922\u093c'); y = N.get(x, x)
+        return re.sub('(?<=[\u0915-\u0939\u093c])कर$', '\u094dकर', y) if len(y) > 3 else y  # देखकर = dekh-kar
+    N = {k.replace('\u095c', '\u0921\u093c').replace('\u095d', '\u0922\u093c'): v for k, v in SAY.items()}
+    return re.sub('[\u0900-\u0963\u0970-\u097f]+', w, t).replace('।', '.')
+
+
 def parts(p):  # number of parts per line in an existing timeline
     if not p.exists(): return None
     m = re.search(r'PH\[NL\]\[MAXPH\] = \{(.*)\};', p.read_text())
@@ -32,18 +46,17 @@ def starts(a, n):  # start of the voice and of the n parts that follow the n lon
     return [0.0] + sorted(t for _, t in sorted(gaps, reverse=True)[:n])
 
 
-def main():
-    if len(sys.argv) not in (2, 3): sys.exit('usage: voomega.py sNN [speed]')
-    rid = sys.argv[1]; speed = float(sys.argv[2]) if len(sys.argv) > 2 else SPEED; SR = vo11.SR; num = rid.lstrip('s'); lines = vo11.script(rid)
+def synth(rid, speed=SPEED):
+    SR = vo11.SR; num = rid.lstrip('s'); lines = vo11.script(rid)
     bad = [i for i, l in enumerate(lines) if re.search('[A-Za-z]', ' '.join(l))]
     if bad: sys.exit(f'Write these lines of voice/{rid}.md in Devanagari first: {bad}')
-    old = parts(vo11.SRC / f'timeline{num}.hpp'); k = Kokoro(str(K / 'kokoro-v1.0.onnx'), str(K / 'voices-v1.0.bin'))
+    k = Kokoro(str(K / 'kokoro-v1.0.onnx'), str(K / 'voices-v1.0.bin'))
     tmp = vo11.SRC / f'out{num}' / 'vo'; tmp.mkdir(parents=True, exist_ok=True)
     full, V, D, PH, PS = vo11.quiet(vo11.LEAD), [], [], [], []
     for l in lines:
         V.append(len(full) / SR); PH.append([]); PS.append([])
         for j, p in enumerate(l):
-            a, sr = k.create(p.replace('।', '.'), voice=VOICE, speed=speed, lang='hi')  # the engine drops the danda, and the pause with it
+            a, sr = k.create(say(p), voice=VOICE, speed=speed, lang='hi')
             with vo11.wave.open(str(tmp / 'part.wav'), 'wb') as w: w.setparams((1, 2, sr, 0, 'NONE', '')); w.writeframes((np.clip(a, -1, 1) * 32767).astype('<i2').tobytes())
             vo11.ff(tmp / 'part.wav', tmp / 'part48.wav'); s = vo11.read(tmp / 'part48.wav')
             on = [n for n in range(0, len(s), 240) if max(map(abs, s[n:n + 240])) > 250]
@@ -53,9 +66,16 @@ def main():
             t = len(full) / SR; PS[-1].append(t); PH[-1] += [t + o for o in starts(s, len(re.findall(r'[,.?!:।]+(?=\s)', p)))]; full += s
         D.append(len(full) / SR - V[-1]); full += vo11.quiet(vo11.GAP)
     for n in ('part.wav', 'part48.wav'): (tmp / n).unlink()
+    return lines, full, V, D, PH, PS
+
+
+def main():
+    if len(sys.argv) not in (2, 3): sys.exit('usage: voomega.py sNN [speed]')
+    rid = sys.argv[1]; num = rid.lstrip('s'); old = parts(vo11.SRC / f'timeline{num}.hpp')
+    lines, full, V, D, PH, PS = synth(rid, float(sys.argv[2]) if len(sys.argv) > 2 else SPEED)
     vo11.save(rid, 'voomega', lines, full, V, D, PH, PS)
     new = [len(p) for p in PH]
     if old and old != new: print(f'NOTE: parts per line changed {old} -> {new}; check every PH[..] in reel{num}.hpp before rendering')
 
 
-main()
+if __name__ == '__main__': main()
