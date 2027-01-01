@@ -8,3 +8,8 @@ suspense/n02_06jan_khaali_kursi
 suspense/n03_07jan_photo_mein_paanchva
 suspense/n04_08jan_raat_ka_doodhwala
 suspense/n05_09jan_aakhri_panna
+suspense/p01_10jan_aaine_ka_doosra_chehra
+suspense/p02_11jan_band_kamre_ki_roshni
+suspense/p03_12jan_kaun_kha_gaya_laddoo
+suspense/p04_13jan_khoya_hua_gaon
+suspense/p05_14jan_kal_ka_akhbaar
